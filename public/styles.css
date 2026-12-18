@@ -2216,32 +2216,32 @@ html[data-theme="dark"] .deal-chip.good {
 /* Catalog-first interface. The monitoring surface is intentionally secondary to
    the task of reviewing and selecting listings. */
 :root {
-  --paper: #f6f7f9;
+  --paper: #f6f6f1;
   --surface: #ffffff;
-  --surface-alt: #f0f3f7;
-  --ink: #172033;
-  --muted: #65728a;
-  --quiet: #8d98aa;
-  --line: #e2e7ee;
-  --accent: #2457cf;
+  --surface-alt: #efefe8;
+  --ink: #18221b;
+  --muted: #58665c;
+  --quiet: #7d8b80;
+  --line: #e1e3da;
+  --accent: #2c5e3b;
   --accent-ink: #ffffff;
-  --good: #15805a;
-  --warn: #a66906;
-  --bad: #c43e55;
-  --shadow: 0 12px 30px rgb(21 33 51 / 8%);
+  --good: #1f7a4c;
+  --warn: #9a6700;
+  --bad: #b83246;
+  --shadow: 0 12px 30px rgb(24 34 27 / 8%);
   --radius: 10px;
 }
 
 html[data-theme="dark"] {
-  --paper: #111827;
-  --surface: #182231;
-  --surface-alt: #202c3d;
-  --ink: #f3f6fa;
-  --muted: #bac4d3;
-  --quiet: #8997aa;
-  --line: #2d3b4e;
-  --accent: #85a7ff;
-  --accent-ink: #101827;
+  --paper: #0f1612;
+  --surface: #17211b;
+  --surface-alt: #1f2b24;
+  --ink: #edf2ee;
+  --muted: #a6b5aa;
+  --quiet: #75877a;
+  --line: #27352c;
+  --accent: #52a86e;
+  --accent-ink: #0c140f;
   --good: #73d9aa;
   --warn: #ffd07a;
   --bad: #ff9cac;
@@ -2522,24 +2522,25 @@ html[data-theme="dark"] .deal-chip.good { border-color: #317357; background: #17
 
 .monitoring-panel { max-width: 1520px; display: block; margin: 0 0 18px; padding: 0 0 16px; border-top: 0; border-bottom: 1px solid var(--line); }
 .market-panel-heading { display: none; }
-.market-overview { display: grid; grid-template-columns: minmax(300px, .95fr) minmax(0, 2.25fr); gap: 12px; align-items: start; min-width: 0; }
+.market-overview { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; min-width: 0; }
 .market-status { min-width: 0; }
 .scan-section { max-width: none; }
-.scan-section > summary { min-height: 46px; padding: 0 13px; }
-.scan-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scan-section > summary { min-height: 44px; padding: 0 14px; }
+.scan-numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .summary-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: none; margin: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
 .metric { min-height: 68px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.metric:first-child { padding-left: 12px; }
 .metric, .metric:last-child { border-right: 1px solid var(--line); }
 .metric small { font-size: 8px; letter-spacing: .08em; }
 .metric b { margin-top: 4px; font-size: 16px; }
 .metric span { font-size: 9px; }
 .last-scan { max-width: none; padding: 6px 2px 0; font-size: 10px; }
-@media (max-width: 1120px) {
-  .market-overview { grid-template-columns: 1fr; }
+@media (max-width: 1020px) {
+  .scan-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .metric { min-height: 66px; padding: 9px 10px; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { min-height: 64px; padding: 9px 10px; }
   .metric b { font-size: 15px; }
 }

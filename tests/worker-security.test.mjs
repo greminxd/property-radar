@@ -177,7 +177,7 @@ test('fixed search context is served without database or profile records', async
   const res = await handleApi(new Request(url,{headers:{cookie}}),env,url);
   assert.equal(res.status,200);
   const body = await res.json();
-  assert.deepEqual(body.center,{name:'Bieśnik / Zakliczyn',lat:49.84,lon:20.808,radius_km:4});
+  assert.deepEqual(body.center,{name:'Bieśnik / Zakliczyn',lat:49.84,lon:20.808,radius_km:4.5});
   assert.equal(body.profiles,undefined);
   const obsolete = new URL(appOrigin+'/api/config/profiles/default');
   const removed = await handleApi(new Request(obsolete,{method:'DELETE',headers:{cookie,origin:appOrigin}}),env,obsolete);

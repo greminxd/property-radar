@@ -3,7 +3,7 @@
     "name": "Bieśnik / Zakliczyn",
     "lat": 49.84,
     "lon": 20.808,
-    "radius_km": 4.0
+    "radius_km": 4.5
   },
   "browser": {
     "headless": true,
@@ -53,7 +53,7 @@
   },
   "area": {
     "mode": "radius_verified",
-    "label": "Bieśnik / Zakliczyn + 4 km (weryfikacja po odległości)",
+    "label": "Bieśnik / Zakliczyn + 4.5 km (weryfikacja po odległości)",
     "primary_localities": [
       "Zdonia",
       "Zakliczyn",
@@ -69,7 +69,7 @@
       "Stróże",
       "Roztoka"
     ],
-    "fallback_radius_km": 4.0,
+    "fallback_radius_km": 4.5,
     "reject_unknown_location": true,
     "known_gmina_localities": [
       "Bieśnik",
@@ -238,7 +238,9 @@
       ],
       "detail_regex": "https?://(?:www\\.)?morizon\\.pl/oferta/[^?#]+",
       "prefer_http_discovery": true,
-      "prefer_http_details": true
+      "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 100
     },
     {
       "name": "Gratka",
@@ -248,7 +250,9 @@
       ],
       "detail_regex": "https?://(?:www\\.)?gratka\\.pl/nieruchomosci/[^?#]+/ob/\\d+",
       "prefer_http_discovery": true,
-      "prefer_http_details": true
+      "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 100
     },
     {
       "name": "Nieruchomosci-online",
@@ -258,7 +262,9 @@
       ],
       "detail_regex": "https?://[^/]*nieruchomosci-online\\.pl/[^?#]*\\d+\\.html",
       "prefer_http_discovery": true,
-      "prefer_http_details": true
+      "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 100
     },
     {
       "name": "Adresowo",
@@ -269,6 +275,8 @@
       "detail_regex": "https?://(?:www\\.)?adresowo\\.pl/o/[^?#]+",
       "prefer_http_discovery": true,
       "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 140,
       "reveal_phone": false,
       "parallel_details": 6,
       "detail_timeout_s": 30,
@@ -282,7 +290,9 @@
       ],
       "detail_regex": "https?://(?:www\\.)?domiporta\\.pl/nieruchomosci/[^?#]+",
       "prefer_http_discovery": true,
-      "prefer_http_details": true
+      "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 100
     },
     {
       "name": "Sprzedajemy",
@@ -292,14 +302,16 @@
         "https://sprzedajemy.pl/zdonia/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/slona/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/biesnik/nieruchomosci/grunty-i-dzialki/sprzedaz",
-        "https://sprzedajemy.pl/palesnica/nieruchomosci/grunty-i-dzialki/sprzedaz",
-        "https://sprzedajemy.pl/olszowa/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/fasciszowa/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/konczyska/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/luslawice/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/wesolow/nieruchomosci/grunty-i-dzialki/sprzedaz"
       ],
       "detail_regex": "https?://(?:www\\.)?sprzedajemy\\.pl/[^?#]*-nr\\d+",
       "prefer_http_discovery": true,
-      "prefer_http_details": true
+      "prefer_http_details": true,
+      "generate_search_urls": false,
+      "max_detail_pages": 100
     },
     {
       "name": "Lento",
@@ -311,6 +323,7 @@
       "detail_regex": "https?://(?:[^/]+\\.)?lento\\.pl/[^?#]+(?:,|%2C)\\d+\\.html",
       "prefer_http_discovery": true,
       "prefer_http_details": true,
+      "max_detail_pages": 120,
       "source_timeout_s": 360,
       "detail_budget_s": 200,
       "detail_timeout_s": 35,
@@ -340,6 +353,7 @@
       "prefer_http_details": true,
       "max_search_pages": 3,
       "max_detail_pages": 100,
+      "generate_search_urls": false,
       "parallel_details": 4,
       "detail_timeout_s": 35,
       "detail_budget_s": 180,

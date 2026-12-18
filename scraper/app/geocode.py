@@ -19,11 +19,16 @@ def geocode_query(record):
             location=parsed+(', '+parts[1].strip() if len(parts)>1 else '')
     if not location:
         return ''
-    evidence = fold(' '.join([record.get('title') or '', record.get('description') or '']))
-    for pattern, prefix in ((r'\bpowiat\s+([a-z-]+)', 'powiat '), (r'\b(?:gmina|gm\.)\s+([a-z-]+)', 'gmina ')):
+    url_slug = fold(re.sub(r'[-_/]+', ' ', str(record.get('canonical_url') or '')))
+    evidence = fold(' '.join([record.get('title') or '', record.get('description') or '', url_slug]))
+    for pattern, prefix in ((r'\bpowiat\s+([a-z-]+)', 'powiat '), (r'\b(?:gmina|gm\.?)\s+([a-z-]+)', 'gmina ')):
         matches = set(re.findall(pattern, evidence))
         if len(matches) == 1:
             location += ', ' + prefix + next(iter(matches))
+    if 'tarnowsk' in url_slug and 'zakliczyn' in url_slug and 'powiat' not in fold(location):
+        location += ', powiat tarnowski'
+    if 'zakliczyn' in url_slug and 'gmina' not in fold(location) and 'zakliczyn' not in fold(location):
+        location += ', gmina zakliczyn'
     return location
 
 

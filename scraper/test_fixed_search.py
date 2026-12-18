@@ -14,7 +14,7 @@ class FixedSearchTests(unittest.TestCase):
             loader=getattr(main,'load_fixed_search',None)
             self.assertTrue(callable(loader),'fixed configuration loader is missing')
             cfg=loader()
-        self.assertEqual(cfg['center'],{'name':'Bieśnik / Zakliczyn','lat':49.84,'lon':20.808,'radius_km':4})
+        self.assertEqual(cfg['center'],{'name':'Bieśnik / Zakliczyn','lat':49.84,'lon':20.808,'radius_km':4.5})
         self.assertEqual(len([s for s in cfg['sources'] if s.get('enabled',True)]),11)
         olx=next(s for s in cfg['sources'] if s['name']=='OLX')
         self.assertEqual(olx['olx_geo_routes'][0]['distance'],10)
@@ -45,3 +45,10 @@ class FixedSearchTests(unittest.TestCase):
             self.assertIsNotNone(row)
             self.assertEqual(row[0],0)
             self.assertEqual(conn.execute('SELECT COUNT(*) FROM price_history WHERE listing_id=?',(lid,)).fetchone()[0],1)
+
+    def test_geocode_query_uses_url_admin_context(self):
+        from app.geocode import geocode_query
+        q1 = geocode_query({'location':'Słona','canonical_url':'https://adresowo.pl/o/dzialka-budowlana-zakliczyn-slona-1-639-m2-f3f7p2','title':'Działka','description':''})
+        self.assertIn('gmina zakliczyn', q1.lower())
+        q2 = geocode_query({'location':'Bieśnik','canonical_url':'https://gratka.pl/nieruchomosci/dzialka-tarnowski-zakliczyn/ob/47235995','title':'Działka','description':''})
+        self.assertIn('powiat tarnowski', q2.lower())
