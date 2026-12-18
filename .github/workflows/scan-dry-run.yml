@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Nazwa jednego portalu lub puste = wszystkie 11"
+        description: "Nazwa jednego portalu lub puste = wszystkie 10"
         required: false
         default: ""
 jobs:

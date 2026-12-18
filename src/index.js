@@ -1,4 +1,5 @@
 import SEARCH from '../search-config.json' with { type: 'json' };
+import { deduplicateListings } from './dedup.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -923,7 +924,7 @@ async function handleApi(req, env, url) {
     // migration has been run on an existing D1 database.
     // The feed does not need full descriptions. Keeping that text for the detail
     // endpoint materially reduces D1 transfer and JSON parsing for 100–2500 rows.
-    const feedColumns=`id,canonical_url,source,category,title,price,area_m2,price_m2,plot_type,planning_status,location,lat,lon,distance_km,phone,parcel_number,parcel_id,published_at,updated_at,source_status,archive_reason,image_url,location_confidence,area_locality,area_confidence,first_seen,last_seen,active,deal_label,median_comparable,market_mean_comparable,comparable_count,comparison_quality,last_meaningful_price_change_at,last_price_old,last_price_new,last_price_change_pct,description`;
+    const feedColumns=`id,canonical_url,source,fingerprint,category,title,price,area_m2,price_m2,plot_type,planning_status,location,lat,lon,distance_km,phone,parcel_number,parcel_id,published_at,updated_at,source_status,archive_reason,image_url,location_confidence,area_locality,area_confidence,first_seen,last_seen,active,deal_label,median_comparable,market_mean_comparable,comparable_count,comparison_quality,last_meaningful_price_change_at,last_price_old,last_price_new,last_price_change_pct,description`;
     const query=String(url.searchParams.get('q')||'').trim().slice(0,120);
     const searchClause=query?` AND (title LIKE ? COLLATE NOCASE OR location LIKE ? COLLATE NOCASE OR area_locality LIKE ? COLLATE NOCASE OR parcel_number LIKE ? COLLATE NOCASE OR phone LIKE ? COLLATE NOCASE OR description LIKE ? COLLATE NOCASE)`:'';
     const searchParams=query?Array(6).fill(`%${query}%`):[];
@@ -933,10 +934,13 @@ async function handleApi(req, env, url) {
     } catch {
       rows = await env.DB.prepare(`SELECT ${feedColumns} FROM listings WHERE category='plot' AND COALESCE(source_status,'active')<>'invalid-parser'${searchClause} ORDER BY CASE WHEN active=1 THEN 0 ELSE 1 END, COALESCE(published_at,first_seen) DESC, id DESC LIMIT 2500`).bind(...searchParams).all();
     }
-    // Description is selected only inside the Worker. It restores legacy rejection
-    // and server-side search without increasing the list response payload.
-    const visible=(rows.results || []).filter((r)=>!rejectLegacyPublicListing(r)).map(({description,...row})=>row);
-    const response={listings:visible};
+    // Description is selected only inside the Worker. It powers legacy rejection,
+    // server-side search, and cross-portal deduplication without enlarging payloads.
+    const filtered=(rows.results || []).filter((r)=>!rejectLegacyPublicListing(r));
+    const dedupeEnabled=url.searchParams.get('dedupe')!=='0';
+    const grouped=dedupeEnabled?deduplicateListings(filtered):filtered;
+    const visible=grouped.map(({description,...row})=>row);
+    const response={listings:visible,deduped:dedupeEnabled,raw_count:filtered.length};
     if(url.searchParams.get('stats')==='1') response.stats=await databaseStats(env);
     return json(response,200,{'Cache-Control':'no-store, no-cache, must-revalidate'});
   }

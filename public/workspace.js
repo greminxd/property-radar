@@ -13,7 +13,19 @@ const preferences = {...defaults, ...storedPreferences, dark: storedPreferences.
 let accountKey = 'radar:personal:anonymous', personal = {}, collection = 'all', selection = new Set(), records = [], refresh = () => {}, notify = () => {};
 let distanceCaption='Od centrum profilu';
 const keyOf = record => record.canonical_url;
-const datum = record => personal[keyOf(record)] || {};
+const keysOf = record => [...new Set([record?.canonical_url, ...(Array.isArray(record?.dup_offers) ? record.dup_offers.map(o => o?.canonical_url) : [])].filter(Boolean))];
+const datum = record => {
+  for (const key of keysOf(record)) {
+    const entry = personal[key];
+    if (entry && Object.keys(entry).length) return entry;
+  }
+  return personal[keyOf(record)] || {};
+};
+function updateClusterPersonal(record, patch) {
+  const base = datum(record);
+  const next = {...base, ...patch};
+  for (const key of keysOf(record)) personal[key] = {...(personal[key] || {}), ...next};
+}
 const number = (value, suffix) => value == null || !Number.isFinite(Number(value)) ? 'Nieustalone' : `${Number(value).toLocaleString('pl-PL', {maximumFractionDigits:1})} ${suffix}`;
 
 export function locationEvidence(record) {
@@ -99,15 +111,15 @@ export function handleWorkspaceAction(target) {
   const record=records.find(item=>String(item.id)===String(control.dataset.listingId));
   if(!record)return false;
   const personalData=datum(record),key=keyOf(record),action=control.dataset.workspaceAction;
-  if(action==='save'){personal[key]={...personalData,saved:!personalData.saved};persistPersonal();refresh();return true;}
-  if(action==='hide'){personal[key]={...personalData,hidden:!personalData.hidden};persistPersonal();refresh();notify(personalData.hidden?'Oferta przywrócona':'Ukryta tylko u Ciebie. Przywrócisz ją w zakładce „Ukryte”.');return true;}
+  if(action==='save'){updateClusterPersonal(record,{saved:!personalData.saved});persistPersonal();refresh();return true;}
+  if(action==='hide'){updateClusterPersonal(record,{hidden:!personalData.hidden});persistPersonal();refresh();notify(personalData.hidden?'Oferta przywrócona':'Ukryta tylko u Ciebie. Przywrócisz ją w zakładce „Ukryte”.');return true;}
   if(action==='compare'){if(control.checked&&selection.size>=3){control.checked=false;notify('Porównaj maksymalnie 3 działki naraz.');return true;}if(control.checked)selection.add(key);else selection.delete(key);updateTray();return true;}
   return false;
 }
 
 export function toggleSaved(record) {
   const current=datum(record);
-  personal[keyOf(record)]={...current,saved:!current.saved};
+  updateClusterPersonal(record,{saved:!current.saved});
   persistPersonal();
   refresh();
 }
@@ -120,7 +132,7 @@ export function decorateDetail(record) {
   container.innerHTML = `<p class="location-evidence">${escape(locationEvidence(record))} · odległość w linii prostej, nie dojazd.</p>${record.area_warning?`<p class="data-warning">${escape(record.area_warning)}</p>`:''}<label for="listingNote">Moja notatka <span>tylko na tym urządzeniu</span></label><textarea id="listingNote" maxlength="2000" placeholder="Dojazd, pytania do właściciela, wrażenia z oględzin…"></textarea>`;
   const textarea = container.querySelector('textarea');
   textarea.value = datum(record).note || '';
-  textarea.onchange = () => {personal[keyOf(record)] = {...datum(record), note:textarea.value};persistPersonal();};
+  textarea.onchange = () => {updateClusterPersonal(record,{note:textarea.value});persistPersonal();};
   select('#detailBody').append(container);
 }
 

@@ -15,7 +15,8 @@ class FixedSearchTests(unittest.TestCase):
             self.assertTrue(callable(loader),'fixed configuration loader is missing')
             cfg=loader()
         self.assertEqual(cfg['center'],{'name':'Bieśnik / Zakliczyn','lat':49.84,'lon':20.808,'radius_km':4.5})
-        self.assertEqual(len([s for s in cfg['sources'] if s.get('enabled',True)]),11)
+        self.assertEqual(len([s for s in cfg['sources'] if s.get('enabled',True)]),10)
+        self.assertNotIn('Tabelaofert', {s['name'] for s in cfg['sources']})
         olx=next(s for s in cfg['sources'] if s['name']=='OLX')
         self.assertEqual(olx['olx_geo_routes'][0]['distance'],10)
 

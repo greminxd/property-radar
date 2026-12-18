@@ -2,6 +2,7 @@ import {createServer} from 'node:http';
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve, extname, sep} from 'node:path';
+import {deduplicateListings} from '../src/dedup.js';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
 const repositoryRoot = resolve(root, '..');
@@ -65,11 +66,11 @@ createServer(async (request, response) => {
   response.setHeader('Cache-Control','no-store');
   const json = (data, code=200) => {response.writeHead(code, {'content-type':'application/json; charset=utf-8'});response.end(JSON.stringify(data));};
   if (path === '/api/me') return json({user:{uid:'preview',role:'admin'}});
-  if (path === '/api/search-context' && request.method === 'GET') return json({name:search.name,center:search.locations.center,localities:search.locations.localities});
+  if (path === '/api/search-context' && request.method === 'GET') return json({name:search.name,center:search.locations.center,localities:search.locations.localities,locality_radius_overrides:search.locations.locality_radius_overrides||{}});
   const rejectMatch=path.match(/^\/api\/listing\/(\d+)\/reject$/);
   if (rejectMatch && request.method === 'POST') {const index=listings.findIndex(item=>String(item.id)===rejectMatch[1]);if(index<0)return json({error:'listing not found'},404);listings.splice(index,1);return json({ok:true});}
   if (request.method !== 'GET') return json({error:'Podgląd nie obsługuje tej operacji.'},403);
-  if (path === '/api/listings') {const query=String(new URL(request.url,'http://127.0.0.1').searchParams.get('q')||'').trim().toLowerCase();const found=query?listings.filter(item=>[item.title,item.location,item.area_locality,item.parcel_number,item.phone,item.description].join(' ').toLowerCase().includes(query)):listings;const slim=found.map(({description,...item})=>item);const includeStats=new URL(request.url,'http://127.0.0.1').searchParams.get('stats')==='1';return json(includeStats?{listings:slim,stats}:{listings:slim});}
+  if (path === '/api/listings') {const u=new URL(request.url,'http://127.0.0.1');const query=String(u.searchParams.get('q')||'').trim().toLowerCase();const found=query?listings.filter(item=>[item.title,item.location,item.area_locality,item.parcel_number,item.phone,item.description].join(' ').toLowerCase().includes(query)):listings;const dedupeEnabled=u.searchParams.get('dedupe')!=='0';const grouped=dedupeEnabled?deduplicateListings(found):found;const slim=grouped.map(({description,...item})=>item);const includeStats=u.searchParams.get('stats')==='1';return json(includeStats?{listings:slim,deduped:dedupeEnabled,raw_count:found.length,stats}:{listings:slim,deduped:dedupeEnabled,raw_count:found.length});}
   if (/^\/api\/listing\/\d+$/.test(path)) {const listing=listings.find(item=>String(item.id)===path.split('/').pop());return listing?json({listing}):json({error:'listing not found'},404);}
   if (path === '/api/status') return json(status);
   if (/^\/api\/listing\/\d+\/history$/.test(path)) return json({history:[]});

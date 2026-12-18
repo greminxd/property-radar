@@ -2539,6 +2539,15 @@ html[data-theme="dark"] .deal-chip.good { border-color: #317357; background: #17
   .scan-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.source-extra { display: inline-flex; align-items: center; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; line-height: 15px; }
+.cluster-box { margin: 12px 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-alt); }
+.cluster-box > span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.cluster-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.cluster-link { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 11px; text-decoration: none; }
+.cluster-link:hover { border-color: var(--accent); color: var(--accent); }
+.cluster-link.current { border-color: var(--accent); background: rgba(44, 94, 59, .08); }
+.cluster-link span { color: var(--muted); font-weight: 600; }
+.cluster-link svg { width: 12px; height: 12px; }
 @media (max-width: 600px) {
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metric { min-height: 64px; padding: 9px 10px; }

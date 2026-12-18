@@ -359,7 +359,7 @@
     },
     {
       "name": "Tabelaofert",
-      "enabled": true,
+      "enabled": false,
       "search_urls": [
         "https://tabelaofert.pl/sprzedaz/dzialki/zakliczyn",
         "https://tabelaofert.pl/sprzedaz/dzialki/siemiechow"

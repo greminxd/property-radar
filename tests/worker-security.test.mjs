@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { deduplicateListings } from '../src/dedup.js';
 import { handleApi, isPublicImageUrl, rejectLegacyPublicListing, stopScan } from '../src/index.js';
 
 const appOrigin = 'https://property-radar.example';
@@ -193,4 +194,23 @@ test('known out-of-scope coordinates cannot remain in the fixed area feed', () =
   assert.equal(rejectLegacyPublicListing(siemiechow),false);
   const otherOutside={...siemiechow, location:'Nowa Wieś', area_locality:'Nowa Wieś', title:'Działka Nowa Wieś'};
   assert.equal(rejectLegacyPublicListing(otherOutside),true);
+});
+
+test('cross-portal duplicates merge into one primary card with all portal links while distinct lots stay separate', () => {
+  const desc = 'DZIAŁKA ROLNO-BUDOWLANA 1,23 HA - SIEMIECHÓW GMINA GROMNIK 30 ARÓW TERENU MIESZKANIOWO-USŁUGOWEGO MPZP MEDIA ASFALTOWY DOJAZD';
+  const rows = [
+    { id: 1, source: 'Oferty.net', canonical_url: 'https://oferty.net/1', title: 'Tarnowski, Gromnik, Siemiechów', area_locality: 'Siemiechów', price: 150000, area_m2: 12300, price_m2: 12.2, image_url: 'https://img2.staticoferty.net.pl/a/1.jpg', lat: 49.8536, lon: 20.906, area_confidence: 'radius-verified:location-geocode', description: `NET-REMAX-301-GS-DUO001 ${desc}`, active: 1 },
+    { id: 2, source: 'Otodom', canonical_url: 'https://otodom.pl/2', title: 'Działka 1,23 ha | UM + R | Siemiechów', area_locality: 'Siemiechów', price: 150000, area_m2: 12300, price_m2: 12.2, image_url: 'https://ireland.apollo.olxcdn.com/v1/files/abc/image', lat: 49.8518, lon: 20.9065, area_confidence: 'radius-verified:listing-geo', parcel_number: '1', description: desc, active: 1 },
+    { id: 3, source: 'Domiporta', canonical_url: 'https://domiporta.pl/3', title: 'Działka budowlana na sprzedaż Siemiechów - 12300,0m 2', area_locality: 'Siemiechów', price: 150000, area_m2: 12300, price_m2: 12.2, image_url: 'https://img.domiporta.pl/x.jpg', phone: '600 123 456', description: desc, active: 1 },
+    { id: 4, source: 'Morizon', canonical_url: 'https://morizon.pl/4', title: 'Działka 1,23 ha | UM + R | Siemiechów', area_locality: 'Siemiechów', price: 150000, area_m2: 12300, price_m2: 12.2, image_url: 'https://morizon.pl/y.jpg', description: desc, active: 1 },
+    { id: 5, source: 'Otodom', canonical_url: 'https://otodom.pl/5', title: 'Działka budowlana Zdonia blisko lasu', area_locality: 'Zdonia', price: 150000, area_m2: 1500, price_m2: 100, lat: 49.826, lon: 20.809, area_confidence: 'radius-verified:listing-geo', parcel_number: '1', description: 'Spokojna działka budowlana przy drodze gminnej w Zdoni, media na sąsiedniej działce, kształt prostokąta.', active: 1 },
+    { id: 6, source: 'OLX', canonical_url: 'https://olx.pl/6', title: 'Działka widokowa Zdonia centrum', area_locality: 'Zdonia', price: 150000, area_m2: 1500, price_m2: 100, lat: 49.832, lon: 20.816, area_confidence: 'radius-verified:olx-api', parcel_number: '1', description: 'Widokowa parcela na wzniesieniu w centrum Zdoni z dostępem do asfaltu oraz sieci gazowej i prądu.', active: 1 },
+  ];
+  const deduped = deduplicateListings(rows);
+  assert.equal(deduped.length, 3);
+  const siemiechowCard = deduped.find(r => r.area_locality === 'Siemiechów');
+  assert.equal(siemiechowCard.source, 'Otodom');
+  assert.equal(siemiechowCard.dup_count, 4);
+  assert.equal(siemiechowCard.dup_offers.length, 4);
+  assert.equal(siemiechowCard.phone, '600 123 456');
 });
