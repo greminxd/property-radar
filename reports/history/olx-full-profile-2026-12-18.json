@@ -1,0 +1,468 @@
+{
+  "mode": "dry-run",
+  "started_at": "2026-12-18T10:48:36.890780+00:00",
+  "finished_at": "2026-12-18T10:48:55.744078+00:00",
+  "limit_per_source": 200,
+  "selected_source": "OLX",
+  "d1_modified": false,
+  "notifications_sent": false,
+  "expiry_performed": false,
+  "sources": [
+    {
+      "source": "OLX",
+      "status": "ok",
+      "elapsed_s": 16.67,
+      "found": 54,
+      "processed": 54,
+      "accepted": 7,
+      "rejected": 47,
+      "reported": 7,
+      "duplicates": 0,
+      "with_images": 7,
+      "thumbnails_verified": 0,
+      "healthy": true,
+      "field_completeness": {
+        "canonical_url": 7,
+        "title": 7,
+        "description": 7,
+        "price": 7,
+        "area_m2": 7,
+        "price_m2": 7,
+        "location": 7,
+        "lat": 7,
+        "lon": 7,
+        "category": 7,
+        "image_url": 7,
+        "published_at": 7,
+        "phone": 0
+      },
+      "rejection_reasons": {
+        "explicit-outside-county": 11,
+        "explicit-outside-gmina": 12,
+        "outside-radius": 19,
+        "absolute-excluded-locality": 5
+      },
+      "accepted_urls": [
+        "https://www.olx.pl/d/oferta/dzialka-luslawice-36-ar-z-bezterminowa-decyzja-o-wz-bez-posrednikow-CID3-IDVc2hZ.html",
+        "https://www.olx.pl/d/oferta/wyjatkowa-dzialka-z-widokiem-na-jezioro-roznowskie-27-60-ar-CID3-ID1dtrKk.html",
+        "https://www.olx.pl/d/oferta/piekne-dzialki-zdala-od-zgielku-w-luslawicach-z-wydanymi-warunkami-zabudowy-CID3-ID1d166i.html",
+        "https://www.olx.pl/d/oferta/dzialka-pod-dom-lub-dzialalnosc-tylko-2-5-km-od-jeziora-roznowskiego-CID3-ID1dqCcH.html",
+        "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-4-x-12-50a-CID3-ID1991iD.html",
+        "https://www.olx.pl/d/oferta/dzialka-rekracyjna-11-ar-janowice-CID3-ID11QKde.html",
+        "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dmQQ1.html"
+      ],
+      "rejected_records": [
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-61-arow-leki-gmina-lososina-dolna-CID3-ID1aVC4k.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-z-widokiem-na-dunajec-z-dostepem-CID3-ID19DZDU.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-82ar-dolina-dunajca-biskupice-melsztynskie-CID3-ID1dzKAk.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/78-arow-z-wz-wlasne-siedlisko-blisko-lasu-cisza-i-prywatnosc-CID3-ID1dz920.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-rolna-na-krus-rekreacyjna-tania-0-47-ha-jadowniki-CID3-ID1dxRtP.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlano-rolna-54-ary-lososina-dolna-prad-i-woda-na-dzialce-CID3-ID1dehMq.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-o-powierzchni-10-05-arow-z-pieknym-widokiem-na-jezioro-roznowskie-tatry-oraz-beskidy-CID3-ID1aZinz.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/inwestycyjnie-gotowe-pnb-projekt-cisza-CID3-ID1bPZur.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-rolna-51-arow-przeliczeniowych-okocim-przy-dk-75-CID3-ID1dx8U9.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-budowlana-20-arow-z-wz-za-200-000-zl-wesolow-CID3-ID1aU4c7.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/atrakcyjna-nieruchomosc-z-potencjalem-dom-zabudowania-i-9800-m-dzialki-lewniowa-gmina-gnojnik-CID3-ID1czNnX.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialki-grabno-19-33-i-20-ara-pozwolenie-na-budowe-projekt-domu-CID3-ID16KRUv.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-z-pozwoleniem-na-budowe-CID3-ID1cQuFj.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-48-39-ar-ok-40-ar-budowlane-las-przy-lesie-a4-10-min-gosprzydowa-CID3-ID1cn72G.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-12-arow-porabka-uszewska-doly-CID3-ID1cvOnR.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/sprzedam-gotowy-projekt-deweloperski-z-dzialka-CID3-ID1dLhwj.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1cwCda.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialki-budowlane-13i-14-arowe-CID3-ID16pYtg.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-gromnik-29ar-ul-witosa-CID3-ID1dal09.html",
+          "reason": "absolute-excluded-locality"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-w-rzuchowej-CID3-ID1du5RL.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-27-71-arow-chojnik-gmina-gromnik-CID3-ID1crkpq.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-na-sprzedaz-doly-gmina-debno-48-95-ar-teren-inwestycyjny-CID3-ID1crxmq.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dJ0qs.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-gospodarstwo-lososina-okazja-CID3-ID19wvwd.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/wojnicz-blonie-dzialka-rolna-CID3-ID1cHQ1K.html",
+          "reason": "absolute-excluded-locality"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-inwestycyjna-o-pow-0-32-ha-CID3-ID1cmM45.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialki-budowlano-uslugowe-34-a-jadowniki-ul-malopolska-CID3-ID1d5PYf.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-na-sprzedaz-biadoliny-szlacheckie-gmina-debno-CID3-ID1cz3ko.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-inwestycyjna-z-pozwoleniem-na-budowe-budynku-prod-handl-CID3-ID1dkse8.html",
+          "reason": "absolute-excluded-locality"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialki-budowlane-w-spokojnej-okolicy-10-km-od-brzeska-CID3-ID1bdXZt.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlano-uslugowa-2-5-km-od-jeziora-roznowskiego-CID3-ID1c9OLF.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-lesna-w-malowniczej-okolicy-gor-wronowice-CID3-ID1cCFOp.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/teren-inwestycyjny-9100-m2-tarnow-przy-dw977-CID3-ID1dzxlS.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-11-arow-rabkowa-gm-lososina-dolna-1-km-od-jeziora-roznowskiego-CID3-ID1d3cGn.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/wola-debinska-kolo-brzeska-inwestycyjna-dzialka-z-domem-CID3-ID1dDcJu.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-budowlana-inwestycyjna-50-arow-w-centrum-wojnicza-CID3-ID1dxyLL.html",
+          "reason": "absolute-excluded-locality"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-budowlana-52-a-pozwolenie-na-budowe-CID3-ID1b0afE.html",
+          "reason": "absolute-excluded-locality"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-10ar-widokowa-budowlana-CID3-ID1cUweU.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-48-arow-z-wz-na-dom-jednorodzinny-blisko-lasu-CID3-ID1dB7Bi.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/zbylitowska-gora-projekt-i-pozwolenie-na-budowe-zabudowa-szeregowa-CID3-ID1djgih.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/18-arow-w-otoczeniu-zieleni-miejsce-na-wymarzony-dom-blisko-tarnowa-CID3-ID1dATwO.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-z-pieknym-widokiem-CID3-ID1brCJZ.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/grunty-orne-klasa-4-CID3-ID1dGgW5.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-z-warunkami-zabudowy-3000m2-okazja-tanio-CID3-ID1dBzkW.html",
+          "reason": "outside-radius"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/dzialka-2-23-ha-dom-zabudowania-sad-las-strumyk-bilsko-CID3-IDVR6Ar.html",
+          "reason": "explicit-outside-gmina"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/atrakcyjna-dzialka-z-domem-i-lasem-na-sprzedaz-CID3-ID1deKX0.html",
+          "reason": "explicit-outside-county"
+        },
+        {
+          "url": "https://www.olx.pl/d/oferta/sprzedam-las-w-biadolinach-radlowskich-CID3-IDQj1nV.html",
+          "reason": "explicit-outside-gmina"
+        }
+      ],
+      "errors": [],
+      "diagnostics": {
+        "source": "OLX",
+        "collector": "olx-public-page-state-v4",
+        "healthy": true,
+        "coverage_complete": false,
+        "geographic_pages_complete": true,
+        "geo_routes_completed": 1,
+        "geo_routes_requested": 1,
+        "geo_attempts": [
+          {
+            "route": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/?search%5Bdist%5D=15",
+            "city_id": 20429,
+            "distance": 15,
+            "declared_total": 54,
+            "declared_pages": 2,
+            "pages_verified": [
+              1,
+              2
+            ],
+            "unique_primary_ids": 54,
+            "complete": true,
+            "errors": [],
+            "pages": [
+              {
+                "requested_page": 1,
+                "http_status": 200,
+                "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/?search%5Bdist%5D=15",
+                "final_url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/?search%5Bdist%5D=15",
+                "transport": "public-page-state",
+                "ads": 42,
+                "new_primary_ids": 41
+              },
+              {
+                "requested_page": 2,
+                "http_status": 200,
+                "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/?page=2&search%5Bdist%5D=15",
+                "final_url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/?page=2&search%5Bdist%5D=15",
+                "transport": "public-page-state",
+                "ads": 14,
+                "new_primary_ids": 13
+              }
+            ]
+          }
+        ],
+        "http_statuses": [
+          0,
+          200,
+          200
+        ],
+        "api_statuses": [],
+        "blocked": 0,
+        "discovered_links": 54,
+        "detail_pages_ok": 54,
+        "discovery_methods": [
+          "olx-public-page-state"
+        ],
+        "state_records": 54,
+        "parse_failures": 0,
+        "detail_limit_skipped": 0,
+        "detail_timeouts_or_cancelled": 0,
+        "records": 54,
+        "errors": 0,
+        "record_urls": [
+          "https://www.olx.pl/d/oferta/dzialka-luslawice-36-ar-z-bezterminowa-decyzja-o-wz-bez-posrednikow-CID3-IDVc2hZ.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-61-arow-leki-gmina-lososina-dolna-CID3-ID1aVC4k.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-z-widokiem-na-dunajec-z-dostepem-CID3-ID19DZDU.html",
+          "https://www.olx.pl/d/oferta/dzialka-82ar-dolina-dunajca-biskupice-melsztynskie-CID3-ID1dzKAk.html",
+          "https://www.olx.pl/d/oferta/78-arow-z-wz-wlasne-siedlisko-blisko-lasu-cisza-i-prywatnosc-CID3-ID1dz920.html",
+          "https://www.olx.pl/d/oferta/dzialka-rolna-na-krus-rekreacyjna-tania-0-47-ha-jadowniki-CID3-ID1dxRtP.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlano-rolna-54-ary-lososina-dolna-prad-i-woda-na-dzialce-CID3-ID1dehMq.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-o-powierzchni-10-05-arow-z-pieknym-widokiem-na-jezioro-roznowskie-tatry-oraz-beskidy-CID3-ID1aZinz.html",
+          "https://www.olx.pl/d/oferta/inwestycyjnie-gotowe-pnb-projekt-cisza-CID3-ID1bPZur.html",
+          "https://www.olx.pl/d/oferta/dzialka-rolna-51-arow-przeliczeniowych-okocim-przy-dk-75-CID3-ID1dx8U9.html",
+          "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-budowlana-20-arow-z-wz-za-200-000-zl-wesolow-CID3-ID1aU4c7.html",
+          "https://www.olx.pl/d/oferta/atrakcyjna-nieruchomosc-z-potencjalem-dom-zabudowania-i-9800-m-dzialki-lewniowa-gmina-gnojnik-CID3-ID1czNnX.html",
+          "https://www.olx.pl/d/oferta/dzialki-grabno-19-33-i-20-ara-pozwolenie-na-budowe-projekt-domu-CID3-ID16KRUv.html",
+          "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-z-pozwoleniem-na-budowe-CID3-ID1cQuFj.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-48-39-ar-ok-40-ar-budowlane-las-przy-lesie-a4-10-min-gosprzydowa-CID3-ID1cn72G.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-12-arow-porabka-uszewska-doly-CID3-ID1cvOnR.html",
+          "https://www.olx.pl/d/oferta/sprzedam-gotowy-projekt-deweloperski-z-dzialka-CID3-ID1dLhwj.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1cwCda.html",
+          "https://www.olx.pl/d/oferta/dzialki-budowlane-13i-14-arowe-CID3-ID16pYtg.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-gromnik-29ar-ul-witosa-CID3-ID1dal09.html",
+          "https://www.olx.pl/d/oferta/dzialka-w-rzuchowej-CID3-ID1du5RL.html",
+          "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-27-71-arow-chojnik-gmina-gromnik-CID3-ID1crkpq.html",
+          "https://www.olx.pl/d/oferta/dzialka-na-sprzedaz-doly-gmina-debno-48-95-ar-teren-inwestycyjny-CID3-ID1crxmq.html",
+          "https://www.olx.pl/d/oferta/wyjatkowa-dzialka-z-widokiem-na-jezioro-roznowskie-27-60-ar-CID3-ID1dtrKk.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-CID3-ID1dJ0qs.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-gospodarstwo-lososina-okazja-CID3-ID19wvwd.html",
+          "https://www.olx.pl/d/oferta/piekne-dzialki-zdala-od-zgielku-w-luslawicach-z-wydanymi-warunkami-zabudowy-CID3-ID1d166i.html",
+          "https://www.olx.pl/d/oferta/wojnicz-blonie-dzialka-rolna-CID3-ID1cHQ1K.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-inwestycyjna-o-pow-0-32-ha-CID3-ID1cmM45.html",
+          "https://www.olx.pl/d/oferta/dzialki-budowlano-uslugowe-34-a-jadowniki-ul-malopolska-CID3-ID1d5PYf.html",
+          "https://www.olx.pl/d/oferta/dzialka-na-sprzedaz-biadoliny-szlacheckie-gmina-debno-CID3-ID1cz3ko.html",
+          "https://www.olx.pl/d/oferta/dzialka-pod-dom-lub-dzialalnosc-tylko-2-5-km-od-jeziora-roznowskiego-CID3-ID1dqCcH.html",
+          "https://www.olx.pl/d/oferta/dzialka-inwestycyjna-z-pozwoleniem-na-budowe-budynku-prod-handl-CID3-ID1dkse8.html",
+          "https://www.olx.pl/d/oferta/dzialki-budowlane-w-spokojnej-okolicy-10-km-od-brzeska-CID3-ID1bdXZt.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlano-uslugowa-2-5-km-od-jeziora-roznowskiego-CID3-ID1c9OLF.html",
+          "https://www.olx.pl/d/oferta/dzialka-lesna-w-malowniczej-okolicy-gor-wronowice-CID3-ID1cCFOp.html",
+          "https://www.olx.pl/d/oferta/teren-inwestycyjny-9100-m2-tarnow-przy-dw977-CID3-ID1dzxlS.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-11-arow-rabkowa-gm-lososina-dolna-1-km-od-jeziora-roznowskiego-CID3-ID1d3cGn.html",
+          "https://www.olx.pl/d/oferta/wola-debinska-kolo-brzeska-inwestycyjna-dzialka-z-domem-CID3-ID1dDcJu.html",
+          "https://www.olx.pl/d/oferta/dzialka-budowlana-inwestycyjna-50-arow-w-centrum-wojnicza-CID3-ID1dxyLL.html",
+          "https://www.olx.pl/d/oferta/na-sprzedaz-dzialka-budowlana-52-a-pozwolenie-na-budowe-CID3-ID1b0afE.html",
+          "https://www.olx.pl/d/oferta/dzialka-10ar-widokowa-budowlana-CID3-ID1cUweU.html",
+          "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-4-x-12-50a-CID3-ID1991iD.html",
+          "https://www.olx.pl/d/oferta/dzialka-48-arow-z-wz-na-dom-jednorodzinny-blisko-lasu-CID3-ID1dB7Bi.html",
+          "https://www.olx.pl/d/oferta/zbylitowska-gora-projekt-i-pozwolenie-na-budowe-zabudowa-szeregowa-CID3-ID1djgih.html",
+          "https://www.olx.pl/d/oferta/18-arow-w-otoczeniu-zieleni-miejsce-na-wymarzony-dom-blisko-tarnowa-CID3-ID1dATwO.html",
+          "https://www.olx.pl/d/oferta/dzialka-z-pieknym-widokiem-CID3-ID1brCJZ.html",
+          "https://www.olx.pl/d/oferta/grunty-orne-klasa-4-CID3-ID1dGgW5.html",
+          "https://www.olx.pl/d/oferta/dzialka-rekracyjna-11-ar-janowice-CID3-ID11QKde.html",
+          "https://www.olx.pl/d/oferta/dzialka-z-warunkami-zabudowy-3000m2-okazja-tanio-CID3-ID1dBzkW.html",
+          "https://www.olx.pl/d/oferta/dzialka-2-23-ha-dom-zabudowania-sad-las-strumyk-bilsko-CID3-IDVR6Ar.html",
+          "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dmQQ1.html",
+          "https://www.olx.pl/d/oferta/atrakcyjna-dzialka-z-domem-i-lasem-na-sprzedaz-CID3-ID1deKX0.html",
+          "https://www.olx.pl/d/oferta/sprzedam-las-w-biadolinach-radlowskich-CID3-IDQj1nV.html"
+        ],
+        "with_images": 52
+      },
+      "samples": [
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-luslawice-36-ar-z-bezterminowa-decyzja-o-wz-bez-posrednikow-CID3-IDVc2hZ.html",
+          "title": "Działka Lusławice 36 ar z bezterminową decyzją o WZ (bez pośredników)",
+          "price": 350000.0,
+          "area_m2": 3600.0,
+          "price_m2": 97.22222222222223,
+          "location": "Lusławice",
+          "lat": 49.85615,
+          "lon": 20.80723,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/t4j2vd11akru-PL/image;s=2000x1506",
+          "published_at": "2023-09-03T18:33:56+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/wyjatkowa-dzialka-z-widokiem-na-jezioro-roznowskie-27-60-ar-CID3-ID1dtrKk.html",
+          "title": "Wyjątkowa działka z widokiem na Jezioro Rożnowskie | 27,60 ar",
+          "price": 635000.0,
+          "area_m2": 27.6,
+          "price_m2": 23007.246376811592,
+          "location": "Bartkowa-Posadowa",
+          "lat": 49.76843,
+          "lon": 20.78066,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/8ntjyj7eee3p2-PL/image;s=1280x720",
+          "published_at": "2026-11-27T13:53:41+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/piekne-dzialki-zdala-od-zgielku-w-luslawicach-z-wydanymi-warunkami-zabudowy-CID3-ID1d166i.html",
+          "title": "Piękne Działki zdala od zgiełku w Lusławicach z wydanymi Warunkami Zabudowy",
+          "price": 77000.0,
+          "area_m2": 1100.0,
+          "price_m2": 70.0,
+          "location": "Lusławice",
+          "lat": 49.865036,
+          "lon": 20.84587,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/s2wtkes4xdmk2-PL/image;s=807x420",
+          "published_at": "2026-10-29T10:02:40+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-pod-dom-lub-dzialalnosc-tylko-2-5-km-od-jeziora-roznowskiego-CID3-ID1dqCcH.html",
+          "title": "Działka pod dom lub działalność – tylko 2,5 km od Jeziora Rożnowskiego",
+          "price": 168500.0,
+          "area_m2": 1550.0,
+          "price_m2": 108.70967741935483,
+          "location": "Bartkowa-Posadowa",
+          "lat": 49.76843,
+          "lon": 20.78066,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/ab8epqtfbd3u3-PL/image;s=1280x720",
+          "published_at": "2026-11-25T06:35:28+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-4-x-12-50a-CID3-ID1991iD.html",
+          "title": "Sprzedam Działkę Budowlaną 4 x 12.50A!!!",
+          "price": 550000.0,
+          "area_m2": 5000.0,
+          "price_m2": 110.0,
+          "location": "Lusławice",
+          "lat": 49.86658,
+          "lon": 20.85442,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/c5ti1octj1nu1-PL/image;s=944x1201",
+          "published_at": "2026-01-24T09:07:05+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-rekracyjna-11-ar-janowice-CID3-ID11QKde.html",
+          "title": "Działka rekracyjna 11 ar . Janowice",
+          "price": 44000.0,
+          "area_m2": 2400.0,
+          "price_m2": 18.333333333333332,
+          "location": "Janowice",
+          "lat": 49.89041,
+          "lon": 20.86383,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/2dnp32p14hfl-PL/image;s=1000x750",
+          "published_at": "2024-09-08T17:28:37+00:00"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dmQQ1.html",
+          "title": "Sprzedam działkę budowlaną",
+          "price": 93000.0,
+          "area_m2": 1164.0,
+          "price_m2": 79.89690721649484,
+          "location": "Faściszowa",
+          "lat": 49.837673,
+          "lon": 20.852037,
+          "category": "plot",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/n23z8ad8xjfv2-PL/image;s=841x595",
+          "published_at": "2026-11-20T13:39:11+00:00"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sources": 1,
+    "healthy": 1,
+    "records_found": 54,
+    "records_accepted": 7,
+    "records_reported": 7,
+    "records_with_images": 7
+  }
+}

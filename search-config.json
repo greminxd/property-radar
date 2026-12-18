@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "Bieśnik / Zakliczyn + 4 km",
+  "locations": {
+    "localities": [
+      "Zakliczyn",
+      "Kończyska",
+      "Zdonia",
+      "Bieśnik",
+      "Słona",
+      "Wesołów",
+      "Lusławice",
+      "Faściszowa",
+      "Stróże",
+      "Roztoka",
+      "Olszowa"
+    ],
+    "center": {
+      "name": "Bieśnik / Zakliczyn",
+      "lat": 49.84,
+      "lon": 20.808,
+      "radius_km": 4
+    },
+    "excluded_areas": [
+      "Milówka",
+      "Złota",
+      "Siemiechów",
+      "Jastrzębia",
+      "Gromnik",
+      "Wojnicz",
+      "Czchów",
+      "Domosławice"
+    ]
+  },
+  "filters": {
+    "min_price": null,
+    "max_price": null,
+    "min_area_m2": null,
+    "max_area_m2": null,
+    "max_price_m2": null,
+    "property_types": [
+      "plot"
+    ],
+    "required_keywords": [],
+    "excluded_keywords": []
+  },
+  "sources": [
+    "Otodom",
+    "OLX",
+    "Morizon",
+    "Gratka",
+    "Nieruchomosci-online",
+    "Adresowo",
+    "Domiporta",
+    "Sprzedajemy",
+    "Lento",
+    "Oferty.net",
+    "Tabelaofert"
+  ],
+  "schedule": {
+    "enabled": true,
+    "timezone": "Europe/Warsaw",
+    "times": [
+      "09:07",
+      "20:07"
+    ]
+  },
+  "scraper": {
+    "cache_ttl_s": 86400,
+    "timeout_s": 300,
+    "retries": 3
+  },
+  "notifications": {
+    "enabled": true,
+    "new_alert_max_age_days": 3,
+    "notify_price_changes": false,
+    "price_change_alert": {
+      "min_absolute_pln": 5000,
+      "min_percent": 3,
+      "minimum_any_pln": 1000
+    }
+  }
+}

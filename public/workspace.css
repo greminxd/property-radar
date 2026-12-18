@@ -1,0 +1,180 @@
+/* Styles owned by the personal workspace, comparison. */
+.personal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.personal-controls button {
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+}
+.personal-controls .save-btn {
+  color: var(--accent);
+  font-weight: 700;
+}
+.hide-btn {
+  margin-left: 2px;
+}
+.compare-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+.compare-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+.personal-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.personal-note label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.personal-note label span {
+  font-size: 9px;
+}
+.personal-note textarea {
+  width: 100%;
+  min-height: 82px;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  resize: vertical;
+}
+.location-evidence,
+.data-warning {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.data-warning {
+  color: var(--warn);
+}
+.workspace-dialog {
+  width: min(510px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 100px #10182855;
+}
+.workspace-dialog::backdrop {
+  background: #10182880;
+  backdrop-filter: blur(4px);
+}
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+.dialog-heading h2 {
+  margin: 6px 0 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.workspace-dialog > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.settings-options {
+  margin: 18px 0;
+}
+.settings-options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.settings-options input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.compare-tray {
+  position: fixed;
+  z-index: 45;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 11px 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.compare-dialog {
+  width: min(950px, calc(100% - 24px));
+}
+.compare-scroll {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+.compare-scroll table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+.compare-scroll th,
+.compare-scroll td {
+  min-width: 150px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.compare-scroll thead th {
+  background: var(--surface-alt);
+}
+.compare-scroll small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.compare-dialog .muted {
+  margin-top: 12px;
+}
+@media (max-width: 680px) {
+  .workspace-dialog {
+    padding: 18px;
+  }
+  .compare-tray {
+    max-width: calc(100% - 24px);
+    gap: 8px;
+    padding-left: 11px;
+  }
+}

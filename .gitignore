@@ -1,0 +1,12 @@
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.wrangler/
+logs/
+test-artifacts/
+*-backup*.sql

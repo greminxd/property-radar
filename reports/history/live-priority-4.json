@@ -1,0 +1,238 @@
+{
+  "tested_at_utc": "2026-12-18T10:26:20.856213+00:00",
+  "kind": "bounded-live-test-not-full-scan",
+  "sample_limit_per_source": 5,
+  "search_urls_per_source": 2,
+  "sources_tested": 4,
+  "sources_with_records": 4,
+  "sources": [
+    {
+      "source": "OLX",
+      "elapsed_seconds": 15.1,
+      "discovered_links": 24,
+      "records": 5,
+      "with_price": 5,
+      "with_area": 5,
+      "with_location": 5,
+      "with_image_url": 5,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-luslawice-36-ar-z-bezterminowa-decyzja-o-wz-bez-posrednikow-CID3-IDVc2hZ.html",
+          "title": "Działka Lusławice 36 ar z bezterminową decyzją o WZ (bez pośredników) Zakliczyn • OLX.pl",
+          "price": 350000.0,
+          "area_m2": 3600.0,
+          "location": "Lusławice",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/t4j2vd11akru-PL/image;s=1200x0"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/piekne-dzialki-zdala-od-zgielku-w-luslawicach-z-wydanymi-warunkami-zabudowy-CID3-ID1d166i.html",
+          "title": "Piękne Działki zdala od zgiełku w Lusławicach z wydanymi Warunkami Zabudowy Lusławice • OLX.pl",
+          "price": 77000.0,
+          "area_m2": 1100.0,
+          "location": "Lusławice",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/s2wtkes4xdmk2-PL/image;s=1200x0"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-CID3-ID1dmQQ1.html",
+          "title": "Sprzedam działkę budowlaną Faściszowa • OLX.pl",
+          "price": 93000.0,
+          "area_m2": 1164.0,
+          "location": "Faściszowa",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/n23z8ad8xjfv2-PL/image;s=1200x0"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/sprzedam-dzialke-budowlana-4-x-12-50a-CID3-ID1991iD.html",
+          "title": "Sprzedam Działkę Budowlaną 4 x 12.50A!!! Lusławice • OLX.pl",
+          "price": 550000.0,
+          "area_m2": 1250.0,
+          "location": "Lusławice",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/c5ti1octj1nu1-PL/image;s=1200x0"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-rekracyjna-11-ar-janowice-CID3-ID11QKde.html",
+          "title": "Działka rekracyjna 11 ar . Janowice Janowice • OLX.pl",
+          "price": 44000.0,
+          "area_m2": 1100.0,
+          "location": "śród lasów Działka rekracyjna 11 ar",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/2dnp32p14hfl-PL/image;s=1200x0"
+        }
+      ]
+    },
+    {
+      "source": "Lento",
+      "elapsed_seconds": 16.3,
+      "discovered_links": 11,
+      "records": 5,
+      "with_price": 5,
+      "with_area": 5,
+      "with_location": 5,
+      "with_image_url": 4,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://zakliczyn.lento.pl/sprzedaz-dzialki,1218883.html",
+          "title": "sprzedaz dzialki",
+          "price": 35000.0,
+          "area_m2": 1250.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": null
+        },
+        {
+          "canonical_url": "https://fasciszowa.lento.pl/dzialka-budowlana-20ar-fasciszowa-gmina,16355876.html",
+          "title": "Działka Budowlana 20ar , Faściszowa, Gmina Zakliczyn",
+          "price": 154000.0,
+          "area_m2": 2000.0,
+          "location": "Faściszowa",
+          "image_url": "https://st-lento.pl/adpics/original/11_2026/23/6b04aac1aff0d48081a818a23.jpg"
+        },
+        {
+          "canonical_url": "https://fasciszowa.lento.pl/dzialka-budowlana-20ar-fasciszowa-gmina,16355877.html",
+          "title": "Działka Budowlana 20ar , Faściszowa, Gmina Zakliczyn",
+          "price": 154000.0,
+          "area_m2": 2000.0,
+          "location": "Faściszowa",
+          "image_url": "https://st-lento.pl/adpics/original/11_2026/23/6b04aac53ed9448081a818a23.jpg"
+        },
+        {
+          "canonical_url": "https://fasciszowa.lento.pl/dzialka-rolna-1-24ha-fasciszowa-gmina,16355874.html",
+          "title": "Działka Rolna 1,24ha , Faściszowa, Gmina Zakliczyn",
+          "price": 100000.0,
+          "area_m2": 12400.0,
+          "location": "Faściszowa",
+          "image_url": "https://st-lento.pl/adpics/original/11_2026/23/6b04aabb5cef55f0ce99dc3df.jpg"
+        },
+        {
+          "canonical_url": "https://stroze-zakl.lento.pl/dzialka-budowlana-stroze-gm-zakliczyn,16282981.html",
+          "title": "Działka budowlana Stróże gm. Zakliczyn",
+          "price": 79000.0,
+          "area_m2": 982.0,
+          "location": "Stróże",
+          "image_url": "https://st-lento.pl/adpics/original/12_2026/17/6b23db49a8cc894b3faf34e7a.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Oferty.net",
+      "elapsed_seconds": 14.2,
+      "discovered_links": 12,
+      "records": 5,
+      "with_price": 5,
+      "with_area": 5,
+      "with_location": 5,
+      "with_image_url": 5,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-zawada-lanckoronska-1200m2-69000-pln-ba,1542883340",
+          "title": "Tarnowski (Pow.), Zakliczyn (Gm.), Zawada Lanckorońska",
+          "price": 89000.0,
+          "area_m2": 1200.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": "https://img3.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvYm5nYWJhbjEvNC9ibmdhYmFuMV96c182MSUyNTJGR0JOJTI1MkZEWlMtMTg5XzEuanBnI3Y9M180MTEwMjAwOTA2/1200/630/32/thumbnail.jpg"
+        },
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-palesnica-1500m2-85000-pln-ba,1542010261",
+          "title": "Tarnowski, Zakliczyn, Paleśnica",
+          "price": 85000.0,
+          "area_m2": 1500.0,
+          "location": "Paleśnica",
+          "image_url": "https://img1.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvZ21nNDYzOTc1L2IvZ21nNDYzOTc1X3pzX1JaRVAtR1MtMzgtMl8xLmpwZyN2PTFfNDEwMzg0ODc2Nw==/1200/630/32/thumbnail.jpg"
+        },
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-biesnik-5500m2-249000-pln-ba,1542708161",
+          "title": "Tarnowski, Zakliczyn, Bieśnik",
+          "price": 249000.0,
+          "area_m2": 5500.0,
+          "location": "Bieśnik",
+          "image_url": "https://img2.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvNGFsdGVybi9jLzRhbHRlcm5fenNfMzEzMCUyNTJGTSUyNTJGU0RaLTMxNTNfMS5qcGcjdj0xXzQwNzE3NDUyODQ=/1200/630/32/thumbnail.jpg"
+        },
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-slona-1639m2-99000-pln-ba,1542039813",
+          "title": "Tarnowski (Pow.), Zakliczyn (Gm.), Słona",
+          "price": 99000.0,
+          "area_m2": 1639.0,
+          "location": "Słona",
+          "image_url": "https://img2.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvYm5nYWJhbjEvZS9ibmdhYmFuMV96c181NCUyNTJGR0JOJTI1MkZEWlMtMTcyXzEuanBnI3Y9M18zOTc2MDc2NzUx/1200/630/32/thumbnail.jpg"
+        },
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-palesnica-5400m2-199000-pln-ba,1542052452",
+          "title": "Tarnowski, Zakliczyn, Paleśnica",
+          "price": 199000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://img3.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvcG9sbm9jMy9mL3BvbG5vYzNfenNfQkVTVC1HUy0xNTM2NV8xLmpwZyN2PTFfNDE4NDUwODQ2NQ==/1200/630/32/thumbnail.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Tabelaofert",
+      "elapsed_seconds": 7.6,
+      "discovered_links": 12,
+      "records": 5,
+      "with_price": 5,
+      "with_area": 5,
+      "with_location": 5,
+      "with_image_url": 5,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-budowlana-zabno,10542906",
+          "title": "Działka na sprzedaż, 966,00 m², Żabno, nr 12590200",
+          "price": 87900.0,
+          "area_m2": 966.0,
+          "location": "Żabno",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,110354-/import/dzialka-zabno-9342660-00.jpg"
+        },
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-rolno-budowlana-siemiechow,10575015",
+          "title": "Działka na sprzedaż, 12 300,00 m², Siemiechów, REMAX-301-GS-DUO001",
+          "price": 150000.0,
+          "area_m2": 12300.0,
+          "location": "Siemiechów",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,115593-/import/dzialka-siemiechow-9363662-00.jpg"
+        },
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-przemyslowa-wola-rzedzinska,10537946",
+          "title": "Działka na sprzedaż, 98 511,00 m², Wola Rzędzińska, 3456/2089/OGS",
+          "price": 10975000.0,
+          "area_m2": 98511.0,
+          "location": "Wola Rzędzińska",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,83555-/import/dzialka-wola-rzedzinska-9338768-00.jpg"
+        },
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-budowlana-rzepiennik-strzyzewski,10504301",
+          "title": "Działka na sprzedaż, 12 200,00 m², Rzepiennik Strzyżewski, BS3-GS-317345",
+          "price": 260000.0,
+          "area_m2": 12200.0,
+          "location": "Rzepiennik Strzyżewski",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,97495-/import/dzialka-rzepiennik-strzyzewski-9315965-00.jpg"
+        },
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-budowlana-rzepiennik-strzyzewski,10171508",
+          "title": "Działka na sprzedaż, 5 800,00 m², Rzepiennik Strzyżewski, BS3-GS-308636",
+          "price": 299000.0,
+          "area_m2": 5800.0,
+          "location": "Rzepiennik Strzyżewski",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,97495-/import/dzialka-rzepiennik-strzyzewski-9079616-00.jpg"
+        }
+      ]
+    }
+  ]
+}

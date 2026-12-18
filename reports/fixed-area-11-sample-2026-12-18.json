@@ -1,0 +1,369 @@
+{
+  "tested_at_utc": "2026-12-18T11:53:16.375166+00:00",
+  "kind": "bounded-live-test-not-full-scan",
+  "sample_limit_per_source": 2,
+  "search_urls_per_source": 1,
+  "pages_per_search_url": 1,
+  "sources_tested": 11,
+  "sources_with_records": 11,
+  "sources": [
+    {
+      "source": "Otodom",
+      "elapsed_seconds": 9.2,
+      "discovered_links": 8,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "next-data",
+        "html-links"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.otodom.pl/pl/oferta/dzialka-pod-dom-w-spokojnej-okolicy-stroze-gm-zakliczyn-ID4DEJy",
+          "title": "DZIAŁKA POD DOM W SPOKOJNEJ OKOLICY – STRÓŻE, GM. ZAKLICZYN!",
+          "price": 79000.0,
+          "area_m2": 982.0,
+          "location": "Stróże",
+          "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Imh3d2NpZWprczBzaTEtQVBMIiwidyI6W3siZm4iOiJlbnZmcXFlMWF5NGsxLUFQTCIsInMiOiIxNiIsImEiOiIwIiwicCI6IjEwLC0xMCJ9XX0.NkgMO_FSTBqnUmljug7fF9f9V0RbZkpCXv0-D0kdMmw/image;s=1200x0;q=80"
+        },
+        {
+          "canonical_url": "https://www.otodom.pl/pl/oferta/na-sprzedaz-dzialka-budowlana-20-arow-z-wz-za-200-000-zl-wesolow-ID4ltWf",
+          "title": "Na sprzedaż działka budowlana 20 arów z WZ za 200 000 zł Wesołów.",
+          "price": 200000.0,
+          "area_m2": 2000.0,
+          "location": "Wesołów",
+          "image_url": "https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6IjJrOXRjZ3FkcWZxaDMtQVBMIiwidyI6W3siZm4iOiJlbnZmcXFlMWF5NGsxLUFQTCIsInMiOiIxNiIsImEiOiIwIiwicCI6IjEwLC0xMCJ9XX0.pAO_TtbS61Ben0flWjN1SVrrKH5enfrRhXvcpmY-2wg/image;s=1200x0;q=80"
+        }
+      ]
+    },
+    {
+      "source": "OLX",
+      "elapsed_seconds": 5.3,
+      "discovered_links": 3,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [
+        "OLX: record_limit"
+      ],
+      "methods": [
+        "olx-public-page-state"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-budowlana-61-arow-leki-gmina-lososina-dolna-CID3-ID1aVC4k.html",
+          "title": "Działka budowlana 61 arów – ŁĘKI, GMINA ŁOSOSINA DOLNA",
+          "price": 600000.0,
+          "area_m2": 6100.0,
+          "location": "Łososina Dolna",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/cqja3uoj1ev21-PL/image;s=1500x2000"
+        },
+        {
+          "canonical_url": "https://www.olx.pl/d/oferta/dzialka-luslawice-36-ar-z-bezterminowa-decyzja-o-wz-bez-posrednikow-CID3-IDVc2hZ.html",
+          "title": "Działka Lusławice 36 ar z bezterminową decyzją o WZ (bez pośredników)",
+          "price": 350000.0,
+          "area_m2": 3600.0,
+          "location": "Lusławice",
+          "image_url": "https://ireland.apollo.olxcdn.com:443/v1/files/t4j2vd11akru-PL/image;s=2000x1506"
+        }
+      ]
+    },
+    {
+      "source": "Morizon",
+      "elapsed_seconds": 10.7,
+      "discovered_links": 11,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.morizon.pl/oferta/sprzedaz-dzialka-tarnowski-zakliczyn-12489m2-mzn2045525070",
+          "title": "1,25 ha - Zawada Lanckorońska",
+          "price": 220000.0,
+          "area_m2": 12489.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvNjQvMjEvNDEyNDkzOTdfMTIzNzE0OTEyM19kemlhbGthLWJ1ZG93bGFuYS16YXdhZGEtbGFuY2tvcm9uc2thLmpwZw==/og_image/dzialka-na-sprzedaz-12-489-m.jpg"
+        },
+        {
+          "canonical_url": "https://www.morizon.pl/oferta/sprzedaz-dzialka-tarnowski-zakliczyn-5400m2-mzn2047102957",
+          "title": "Działka budowlana, widokowa w Paleśnicy",
+          "price": 199000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvMDcvNTYvNDY1MzUwMzlfMTQzNTYxODk4OV9kemlhbGthLWlubmEtcGFsZXNuaWNhLmpwZw==/og_image/dzialka-na-sprzedaz-5-400-m.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Gratka",
+      "elapsed_seconds": 9.5,
+      "discovered_links": 11,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://gratka.pl/nieruchomosci/dzialka-tarnowski-zakliczyn/ob/46535039",
+          "title": "Działka budowlana, widokowa w Paleśnicy",
+          "price": 199000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvMDcvNTYvNDY1MzUwMzlfMTQzNTYxODk4OV9kemlhbGthLWlubmEtcGFsZXNuaWNhLmpwZw==/og_image/dzialka-lub-grunt-na-sprzedaz-5-400-m.jpg"
+        },
+        {
+          "canonical_url": "https://gratka.pl/nieruchomosci/dzialka-tarnowski-zakliczyn/ob/41249397",
+          "title": "1,25 ha - Zawada Lanckorońska",
+          "price": 220000.0,
+          "area_m2": 12489.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": "https://img1.staticmorizon.com.pl/thumb/aHR0cHM6Ly9kLWdyLmNkbmdyLnBsL2thZHJ5L2svci9nci1vZ2wvNjQvMjEvNDEyNDkzOTdfMTIzNzE0OTEyM19kemlhbGthLWJ1ZG93bGFuYS16YXdhZGEtbGFuY2tvcm9uc2thLmpwZw==/og_image/dzialka-lub-grunt-na-sprzedaz-12-489-m.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Nieruchomosci-online",
+      "elapsed_seconds": 7.3,
+      "discovered_links": 14,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://zakliczyn.nieruchomosci-online.pl/dzialka,budowlana,pusta/25036554.html",
+          "title": "Działka budowlana Zakliczyn",
+          "price": 300000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://i.st-nieruchomosci-online.pl/8wtvfvg/dzialka-budowlana-zakliczyn.jpg"
+        },
+        {
+          "canonical_url": "https://zakliczyn.nieruchomosci-online.pl/dzialka,budowlana,pusta/26593284.html",
+          "title": "Działka budowlana Zakliczyn",
+          "price": 199000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://i.st-nieruchomosci-online.pl/k3b6g4g/dzialka-budowlana-zakliczyn.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Adresowo",
+      "elapsed_seconds": 7.4,
+      "discovered_links": 39,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://adresowo.pl/o/dzialka-rolno-budowlana-zakliczyn-borowa-1-ha-k2r7l7",
+          "title": "Działka na sprzedaż bez pośredników Borowa",
+          "price": 770000.0,
+          "area_m2": 9100.0,
+          "location": "Borowa",
+          "image_url": "https://s2.adresowa.pl/oi/24/1b/42b4b0_eae8_xbig.jpg"
+        },
+        {
+          "canonical_url": "https://adresowo.pl/o/dzialka-budowlana-zakliczyn-fasciszowa-1-164-m2-e2q2m2",
+          "title": "Działka na sprzedaż bez pośredników Faściszowa",
+          "price": 93000.0,
+          "area_m2": 1164.0,
+          "location": "Faściszowa",
+          "image_url": "https://s2.adresowa.pl/oi/57/4f/428224_82d6_xbig.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Domiporta",
+      "elapsed_seconds": 7.9,
+      "discovered_links": 36,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.domiporta.pl/nieruchomosci/sprzedam-dzialke-zakliczyn-palesnica-5400m2/155217105",
+          "title": "Widokowa działka budowlana 54 ar z możliwością zabudowy Zakliczyn , Paleśnica - 5400,0m 2",
+          "price": 300000.0,
+          "area_m2": 5400.0,
+          "location": "Paleśnica",
+          "image_url": "https://galeria.domiporta.pl/pictures/big/12/5d/d1/d15db10610dd3118e2782cce95def7c4d1063550/widokowa_dzialka_budowlana_54_ar_z_mozliwoscia_zabudowy.jpg"
+        },
+        {
+          "canonical_url": "https://www.domiporta.pl/nieruchomosci/sprzedam-dzialke-gosprzydowa-21400m2/156514747",
+          "title": "Na sprzedaż działka inwestycyjno-usługowa 2,14 ha przy DK75 w Gosprzydowej Gosprzydowa - 21400,0m 2",
+          "price": 550000.0,
+          "area_m2": 21400.0,
+          "location": "Gosprzydowa",
+          "image_url": "https://galeria.domiporta.pl/pictures/big/18/3f/bc/bc3f835fd8b48e8cdeb62468733c6e307f3a8fa2/na_sprzedaz_dzialka_inwestycyjno-uslugowa_214_ha_przy_dk75_w_gosprzydowej.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Sprzedajemy",
+      "elapsed_seconds": 4.0,
+      "discovered_links": 1,
+      "records": 1,
+      "with_price": 1,
+      "with_area": 1,
+      "with_location": 1,
+      "with_image_url": 1,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://sprzedajemy.pl/dzialka-rolna-z-mozliwoscia-zabudowy-domem-jednorodzinnym-wesolow-zakliczyn-4-1b8e55-6fpbc4-nr73298554",
+          "title": "Działka rolna z możliwością zabudowy domem jednorodzinnym Wesołów Zakliczyn",
+          "price": 90000.0,
+          "area_m2": 600.0,
+          "location": "Wesołów",
+          "image_url": "https://thumbs.img-sprzedajemy.pl/1000x901c/43/e1/c1/dzialka-rolna-z-mozliwoscia-zabudowy-domem-zakliczyn-601840091.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Lento",
+      "elapsed_seconds": 12.6,
+      "discovered_links": 11,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 1,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://zakliczyn.lento.pl/sprzedaz-dzialki,1218883.html",
+          "title": "sprzedaz dzialki",
+          "price": 35000.0,
+          "area_m2": 1250.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": null
+        },
+        {
+          "canonical_url": "https://fasciszowa.lento.pl/dzialka-budowlana-20ar-fasciszowa-gmina,16355876.html",
+          "title": "Działka Budowlana 20ar , Faściszowa, Gmina Zakliczyn",
+          "price": 154000.0,
+          "area_m2": 2000.0,
+          "location": "Faściszowa",
+          "image_url": "https://st-lento.pl/adpics/original/11_2026/23/6b04aac1aff0d48081a818a23.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Oferty.net",
+      "elapsed_seconds": 10.3,
+      "discovered_links": 12,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-zawada-lanckoronska-1200m2-69000-pln-ba,1542883340",
+          "title": "Tarnowski (Pow.), Zakliczyn (Gm.), Zawada Lanckorońska",
+          "price": 89000.0,
+          "area_m2": 1200.0,
+          "location": "Zawada Lanckorońska",
+          "image_url": "https://img3.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvYm5nYWJhbjEvNC9ibmdhYmFuMV96c182MSUyNTJGR0JOJTI1MkZEWlMtMTg5XzEuanBnI3Y9M180MTEwMjAwOTA2/1200/630/32/thumbnail.jpg"
+        },
+        {
+          "canonical_url": "https://www.oferty.net/dzialka-na-sprzedaz-zakliczyn-palesnica-1500m2-85000-pln-ba,1542010261",
+          "title": "Tarnowski, Zakliczyn, Paleśnica",
+          "price": 85000.0,
+          "area_m2": 1500.0,
+          "location": "Paleśnica",
+          "image_url": "https://img1.staticoferty.net.pl/thumbnail/aHR0cDovL21lZGlhLmRvbXkucGwvaW1nL3pkamVjaWEvZ21nNDYzOTc1L2IvZ21nNDYzOTc1X3pzX1JaRVAtR1MtMzgtMl8xLmpwZyN2PTFfNDEwMzg0ODc2Nw==/1200/630/32/thumbnail.jpg"
+        }
+      ]
+    },
+    {
+      "source": "Tabelaofert",
+      "elapsed_seconds": 12.5,
+      "discovered_links": 12,
+      "records": 2,
+      "with_price": 2,
+      "with_area": 2,
+      "with_location": 2,
+      "with_image_url": 2,
+      "sample_success": true,
+      "errors": [],
+      "methods": [
+        "http"
+      ],
+      "sample": [
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-rolno-budowlana-siemiechow,10575015",
+          "title": "Działka na sprzedaż, 12 300,00 m², Siemiechów, REMAX-301-GS-DUO001",
+          "price": 150000.0,
+          "area_m2": 12300.0,
+          "location": "Siemiechów",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,115593-/import/dzialka-siemiechow-9363662-00.jpg"
+        },
+        {
+          "canonical_url": "https://tabelaofert.pl/oferta/dzialka-budowlana-zabno,10542906",
+          "title": "Działka na sprzedaż, 966,00 m², Żabno, nr 12590200",
+          "price": 87900.0,
+          "area_m2": 966.0,
+          "location": "Żabno",
+          "image_url": "https://content.tabelaofert.pl/thumb_1200x630,110354-/import/dzialka-zabno-9342660-00.jpg"
+        }
+      ]
+    }
+  ]
+}

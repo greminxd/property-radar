@@ -1,0 +1,353 @@
+{
+  "center": {
+    "name": "Bieśnik / Zakliczyn",
+    "lat": 49.84,
+    "lon": 20.808,
+    "radius_km": 4.0
+  },
+  "browser": {
+    "headless": true,
+    "timeout_ms": 20000,
+    "delay_between_pages_s": 0.15,
+    "max_detail_pages_per_source": 140,
+    "max_search_pages_per_url": 3,
+    "scroll_rounds": 2,
+    "parallel_sources": 3,
+    "parallel_details_per_source": 4,
+    "source_timeout_s": 360,
+    "navigation_commit_timeout_ms": 12000,
+    "http_timeout_s": 12,
+    "detail_timeout_s": 35,
+    "detail_budget_s": 200,
+    "olx_http_timeout_s": 16
+  },
+  "filters": {
+    "categories": [
+      "plot"
+    ]
+  },
+  "retention": {
+    "missing_scans_before_inactive": 3
+  },
+  "telegram": {
+    "coordinate_margin_km": 1.0,
+    "allow_locality_center_alerts": false,
+    "new_alert_max_age_days": 3,
+    "send_scan_summary": false,
+    "price_change_alert": {
+      "min_absolute_pln": 5000,
+      "min_percent": 3.0,
+      "minimum_any_pln": 1000
+    },
+    "notify_price_changes": false
+  },
+  "scoring": {
+    "minimum_comparables_for_deal_score": 3,
+    "deal_thresholds": {
+      "mega": 0.65,
+      "deal": 0.8,
+      "good": 0.95,
+      "market": 1.1,
+      "expensive": 1.4
+    }
+  },
+  "area": {
+    "mode": "radius_verified",
+    "label": "Bieśnik / Zakliczyn + 4 km (weryfikacja po odległości)",
+    "primary_localities": [
+      "Zdonia",
+      "Zakliczyn",
+      "Słona"
+    ],
+    "nearby_localities": [
+      "Bieśnik",
+      "Kończyska",
+      "Olszowa",
+      "Lusławice",
+      "Wesołów",
+      "Faściszowa",
+      "Stróże",
+      "Roztoka"
+    ],
+    "fallback_radius_km": 4.0,
+    "reject_unknown_location": true,
+    "known_gmina_localities": [
+      "Bieśnik",
+      "Borowa",
+      "Charzewice",
+      "Dzierżaniny",
+      "Faliszewice",
+      "Faściszowa",
+      "Filipowice",
+      "Granice",
+      "Gwoździec",
+      "Jamna",
+      "Kanada",
+      "Kończyska",
+      "Lusławice",
+      "Melsztyn",
+      "Olszowa",
+      "Paleśnica",
+      "Podlesie",
+      "Roztoka",
+      "Ruda Kameralna",
+      "Słona",
+      "Stróże",
+      "Wesołów",
+      "Wola Stróska",
+      "Wróblowice",
+      "Zakliczyn",
+      "Zawada Lanckorońska",
+      "Zdonia"
+    ],
+    "known_outside_localities": [
+      "Milówka",
+      "Złota",
+      "Siemiechów",
+      "Jastrzębia",
+      "Gromnik",
+      "Wojnicz",
+      "Czchów",
+      "Domosławice"
+    ],
+    "registry": "data/localities_zakliczyn.json",
+    "discovery_localities": [
+      "Zakliczyn",
+      "Kończyska",
+      "Zdonia",
+      "Bieśnik",
+      "Słona",
+      "Wesołów",
+      "Lusławice",
+      "Faściszowa",
+      "Stróże",
+      "Roztoka",
+      "Olszowa"
+    ]
+  },
+  "sources": [
+    {
+      "name": "Otodom",
+      "enabled": true,
+      "search_urls": [
+        "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/malopolskie/tarnowski/zakliczyn"
+      ],
+      "detail_regex": "https?://(?:www\\.)?otodom\\.pl/pl/oferta/[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "max_search_pages": 5,
+      "max_detail_pages": 140,
+      "parallel_details": 6,
+      "detail_timeout_s": 30,
+      "detail_budget_s": 200,
+      "source_timeout_s": 300,
+      "http_retries": 3,
+      "generate_search_urls": false,
+      "browser_search_fallback": true
+    },
+    {
+      "name": "OLX",
+      "enabled": true,
+      "search_urls": [
+        "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/",
+        "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/q-zakliczyn/"
+      ],
+      "detail_regex": "https?://(?:www\\.)?olx\\.pl/d/oferta/[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "max_search_pages": 2,
+      "max_detail_pages": 140,
+      "parallel_details": 5,
+      "detail_timeout_s": 30,
+      "detail_budget_s": 200,
+      "source_timeout_s": 360,
+      "api_queries": [
+        "Zakliczyn",
+        "Kończyska",
+        "Zdonia",
+        "Bieśnik",
+        "Słona",
+        "Wesołów",
+        "Lusławice",
+        "Faściszowa",
+        "Stróże",
+        "Roztoka",
+        "Olszowa"
+      ],
+      "api_limit": 50,
+      "api_pages": 3,
+      "api_sort_by": "created_at:desc",
+      "http_retries": 3,
+      "browser_first": false,
+      "html_supplement": true,
+      "html_search_pages": 2,
+      "fallback_detail_pages": 60,
+      "browser_session_fallback": true,
+      "browser_fallback_detail_pages": 60,
+      "query_from_area_registry": true,
+      "api_category_id": 24,
+      "api_location_by_query": {
+        "Zakliczyn": {
+          "city_id": 20429,
+          "region_id": 4
+        }
+      },
+      "sale_only": true,
+      "html_first": true,
+      "discovery_budget_s": 120,
+      "state_first": true,
+      "state_max_pages": 25,
+      "max_state_records": 1000,
+      "olx_geo_anchors": [
+        {
+          "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/",
+          "city_id": 20429,
+          "region_id": 4,
+          "lat": 49.85615,
+          "lon": 20.80723
+        },
+        {
+          "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/luslawice_100813/",
+          "city_id": 100813,
+          "region_id": 4,
+          "lat": 49.86658,
+          "lon": 20.85442
+        },
+        {
+          "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/wesolow/",
+          "city_id": 76173,
+          "region_id": 4,
+          "lat": 49.85438,
+          "lon": 20.78637
+        },
+        {
+          "url": "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/palesnica/",
+          "city_id": 140397,
+          "region_id": 4,
+          "lat": 49.79196,
+          "lon": 20.79849
+        }
+      ]
+    },
+    {
+      "name": "Morizon",
+      "enabled": true,
+      "search_urls": [
+        "https://www.morizon.pl/dzialki/tarnowski/gmina-zakliczyn/",
+        "https://www.morizon.pl/dzialki/tarnowski/zakliczyn/"
+      ],
+      "detail_regex": "https?://(?:www\\.)?morizon\\.pl/oferta/[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true
+    },
+    {
+      "name": "Gratka",
+      "enabled": true,
+      "search_urls": [
+        "https://gratka.pl/nieruchomosci/dzialki-grunty/gmina-zakliczyn"
+      ],
+      "detail_regex": "https?://(?:www\\.)?gratka\\.pl/nieruchomosci/[^?#]+/ob/\\d+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true
+    },
+    {
+      "name": "Nieruchomosci-online",
+      "enabled": true,
+      "search_urls": [
+        "https://zakliczyn.nieruchomosci-online.pl/dzialki,sprzedaz/"
+      ],
+      "detail_regex": "https?://[^/]*nieruchomosci-online\\.pl/[^?#]*\\d+\\.html",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true
+    },
+    {
+      "name": "Adresowo",
+      "enabled": true,
+      "search_urls": [
+        "https://adresowo.pl/dzialki/gmina-zakliczyn/"
+      ],
+      "detail_regex": "https?://(?:www\\.)?adresowo\\.pl/o/[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "reveal_phone": false,
+      "parallel_details": 6,
+      "detail_timeout_s": 30,
+      "detail_budget_s": 180
+    },
+    {
+      "name": "Domiporta",
+      "enabled": true,
+      "search_urls": [
+        "https://www.domiporta.pl/dzialka/sprzedam/malopolskie/zakliczyn"
+      ],
+      "detail_regex": "https?://(?:www\\.)?domiporta\\.pl/nieruchomosci/[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true
+    },
+    {
+      "name": "Sprzedajemy",
+      "enabled": true,
+      "search_urls": [
+        "https://sprzedajemy.pl/zakliczyn/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/zdonia/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/slona/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/biesnik/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/palesnica/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/olszowa/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/luslawice/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/wesolow/nieruchomosci/grunty-i-dzialki/sprzedaz"
+      ],
+      "detail_regex": "https?://(?:www\\.)?sprzedajemy\\.pl/[^?#]*-nr\\d+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true
+    },
+    {
+      "name": "Lento",
+      "enabled": true,
+      "search_urls": [
+        "https://zakliczyn.lento.pl/nieruchomosci/dzialki-i-grunty.html",
+        "https://zakliczyn.lento.pl/nieruchomosci-w-okolicy/dzialki-i-grunty.html"
+      ],
+      "detail_regex": "https?://(?:[^/]+\\.)?lento\\.pl/[^?#]+(?:,|%2C)\\d+\\.html",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "source_timeout_s": 360,
+      "detail_budget_s": 200,
+      "detail_timeout_s": 35,
+      "reveal_phone": false
+    },
+    {
+      "name": "Oferty.net",
+      "enabled": true,
+      "search_urls": [
+        "https://m.oferty.net/oferty?ps%5Btransaction%5D=1&ps%5Bsort_key%5D=rank&ps%5Bsort_order%5D=desc&ps%5Bpage%5D=1&ps%5Blocation%5D=Zakliczyn&ps%5Btype%5D=3&ps%5Bofferer%5D=-1",
+        "https://www.oferty.net/dzialki/szukaj?ps%5Btype%5D=3&ps%5Blocation%5D%5Btype%5D=1&ps%5Blocation%5D%5Btext%5D=Zakliczyn&ps%5Btransaction%5D=1"
+      ],
+      "detail_regex": "https?://(?:m\\.|www\\.)?oferty\\.net/dzialka-na-sprzedaz-[^?#]+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "max_search_pages": 3,
+      "max_detail_pages": 120
+    },
+    {
+      "name": "Tabelaofert",
+      "enabled": true,
+      "search_urls": [
+        "https://tabelaofert.pl/sprzedaz/dzialki/zakliczyn"
+      ],
+      "detail_regex": "https?://(?:www\\.)?tabelaofert\\.pl/oferta/[^?#]+(?:,|%2C)\\d+",
+      "prefer_http_discovery": true,
+      "prefer_http_details": true,
+      "max_search_pages": 3,
+      "max_detail_pages": 100,
+      "parallel_details": 4,
+      "detail_timeout_s": 35,
+      "detail_budget_s": 180,
+      "source_timeout_s": 300,
+      "reveal_phone": false
+    }
+  ],
+  "ui": {
+    "default_published_days": 30
+  }
+}
