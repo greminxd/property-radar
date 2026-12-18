@@ -53,7 +53,7 @@
   },
   "area": {
     "mode": "radius_verified",
-    "label": "Bieśnik / Zakliczyn + 4.5 km (weryfikacja po odległości)",
+    "label": "Bieśnik / Zakliczyn + 4.5 km + Siemiechów",
     "primary_localities": [
       "Zdonia",
       "Zakliczyn",
@@ -67,9 +67,13 @@
       "Wesołów",
       "Faściszowa",
       "Stróże",
-      "Roztoka"
+      "Roztoka",
+      "Siemiechów"
     ],
     "fallback_radius_km": 4.5,
+    "locality_radius_overrides": {
+      "Siemiechów": 10
+    },
     "reject_unknown_location": true,
     "known_gmina_localities": [
       "Bieśnik",
@@ -103,7 +107,6 @@
     "known_outside_localities": [
       "Milówka",
       "Złota",
-      "Siemiechów",
       "Jastrzębia",
       "Gromnik",
       "Wojnicz",
@@ -122,7 +125,8 @@
       "Faściszowa",
       "Stróże",
       "Roztoka",
-      "Olszowa"
+      "Olszowa",
+      "Siemiechów"
     ]
   },
   "sources": [
@@ -130,7 +134,8 @@
       "name": "Otodom",
       "enabled": true,
       "search_urls": [
-        "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/malopolskie/tarnowski/zakliczyn"
+        "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/malopolskie/tarnowski/zakliczyn",
+        "https://www.otodom.pl/pl/wyniki/sprzedaz/dzialka/malopolskie/tarnowski/gromnik/siemiechow"
       ],
       "detail_regex": "https?://(?:www\\.)?otodom\\.pl/pl/oferta/[^?#]+",
       "prefer_http_discovery": true,
@@ -150,7 +155,8 @@
       "enabled": true,
       "search_urls": [
         "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/zakliczyn/",
-        "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/q-zakliczyn/"
+        "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/q-zakliczyn/",
+        "https://www.olx.pl/nieruchomosci/dzialki/sprzedaz/q-siemiechow/"
       ],
       "detail_regex": "https?://(?:www\\.)?olx\\.pl/d/oferta/[^?#]+",
       "prefer_http_discovery": true,
@@ -172,7 +178,8 @@
         "Faściszowa",
         "Stróże",
         "Roztoka",
-        "Olszowa"
+        "Olszowa",
+        "Siemiechów"
       ],
       "api_limit": 50,
       "api_pages": 3,
@@ -234,7 +241,8 @@
       "enabled": true,
       "search_urls": [
         "https://www.morizon.pl/dzialki/tarnowski/gmina-zakliczyn/",
-        "https://www.morizon.pl/dzialki/tarnowski/zakliczyn/"
+        "https://www.morizon.pl/dzialki/tarnowski/zakliczyn/",
+        "https://www.morizon.pl/dzialki/tarnowski/gmina-gromnik/siemiechow/"
       ],
       "detail_regex": "https?://(?:www\\.)?morizon\\.pl/oferta/[^?#]+",
       "prefer_http_discovery": true,
@@ -246,7 +254,8 @@
       "name": "Gratka",
       "enabled": true,
       "search_urls": [
-        "https://gratka.pl/nieruchomosci/dzialki-grunty/gmina-zakliczyn"
+        "https://gratka.pl/nieruchomosci/dzialki-grunty/gmina-zakliczyn",
+        "https://gratka.pl/nieruchomosci/dzialki-grunty/siemiechow"
       ],
       "detail_regex": "https?://(?:www\\.)?gratka\\.pl/nieruchomosci/[^?#]+/ob/\\d+",
       "prefer_http_discovery": true,
@@ -258,7 +267,8 @@
       "name": "Nieruchomosci-online",
       "enabled": true,
       "search_urls": [
-        "https://zakliczyn.nieruchomosci-online.pl/dzialki,sprzedaz/"
+        "https://zakliczyn.nieruchomosci-online.pl/dzialki,sprzedaz/",
+        "https://siemiechow.nieruchomosci-online.pl/dzialki,sprzedaz/"
       ],
       "detail_regex": "https?://[^/]*nieruchomosci-online\\.pl/[^?#]*\\d+\\.html",
       "prefer_http_discovery": true,
@@ -270,7 +280,8 @@
       "name": "Adresowo",
       "enabled": true,
       "search_urls": [
-        "https://adresowo.pl/dzialki/gmina-zakliczyn/"
+        "https://adresowo.pl/dzialki/gmina-zakliczyn/",
+        "https://adresowo.pl/dzialki/siemiechow/"
       ],
       "detail_regex": "https?://(?:www\\.)?adresowo\\.pl/o/[^?#]+",
       "prefer_http_discovery": true,
@@ -286,7 +297,8 @@
       "name": "Domiporta",
       "enabled": true,
       "search_urls": [
-        "https://www.domiporta.pl/dzialka/sprzedam/malopolskie/zakliczyn"
+        "https://www.domiporta.pl/dzialka/sprzedam/malopolskie/zakliczyn",
+        "https://www.domiporta.pl/dzialke/sprzedam/malopolskie/siemiechow"
       ],
       "detail_regex": "https?://(?:www\\.)?domiporta\\.pl/nieruchomosci/[^?#]+",
       "prefer_http_discovery": true,
@@ -305,7 +317,8 @@
         "https://sprzedajemy.pl/fasciszowa/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/konczyska/nieruchomosci/grunty-i-dzialki/sprzedaz",
         "https://sprzedajemy.pl/luslawice/nieruchomosci/grunty-i-dzialki/sprzedaz",
-        "https://sprzedajemy.pl/wesolow/nieruchomosci/grunty-i-dzialki/sprzedaz"
+        "https://sprzedajemy.pl/wesolow/nieruchomosci/grunty-i-dzialki/sprzedaz",
+        "https://sprzedajemy.pl/siemiechow/nieruchomosci/grunty-i-dzialki/sprzedaz"
       ],
       "detail_regex": "https?://(?:www\\.)?sprzedajemy\\.pl/[^?#]*-nr\\d+",
       "prefer_http_discovery": true,
@@ -318,7 +331,8 @@
       "enabled": true,
       "search_urls": [
         "https://zakliczyn.lento.pl/nieruchomosci/dzialki-i-grunty.html",
-        "https://zakliczyn.lento.pl/nieruchomosci-w-okolicy/dzialki-i-grunty.html"
+        "https://zakliczyn.lento.pl/nieruchomosci-w-okolicy/dzialki-i-grunty.html",
+        "https://siemiechow-grom.lento.pl/nieruchomosci/dzialki-i-grunty.html"
       ],
       "detail_regex": "https?://(?:[^/]+\\.)?lento\\.pl/[^?#]+(?:,|%2C)\\d+\\.html",
       "prefer_http_discovery": true,
@@ -334,7 +348,8 @@
       "enabled": true,
       "search_urls": [
         "https://m.oferty.net/oferty?ps%5Btransaction%5D=1&ps%5Bsort_key%5D=rank&ps%5Bsort_order%5D=desc&ps%5Bpage%5D=1&ps%5Blocation%5D=Zakliczyn&ps%5Btype%5D=3&ps%5Bofferer%5D=-1",
-        "https://www.oferty.net/dzialki/szukaj?ps%5Btype%5D=3&ps%5Blocation%5D%5Btype%5D=1&ps%5Blocation%5D%5Btext%5D=Zakliczyn&ps%5Btransaction%5D=1"
+        "https://www.oferty.net/dzialki/szukaj?ps%5Btype%5D=3&ps%5Blocation%5D%5Btype%5D=1&ps%5Blocation%5D%5Btext%5D=Zakliczyn&ps%5Btransaction%5D=1",
+        "https://www.oferty.net/dzialki/szukaj?ps%5Btype%5D=3&ps%5Blocation%5D%5Btype%5D=1&ps%5Blocation%5D%5Btext%5D=Siemiech%C3%B3w&ps%5Btransaction%5D=1"
       ],
       "detail_regex": "https?://(?:m\\.|www\\.)?oferty\\.net/dzialka-na-sprzedaz-[^?#]+",
       "prefer_http_discovery": true,
@@ -346,7 +361,8 @@
       "name": "Tabelaofert",
       "enabled": true,
       "search_urls": [
-        "https://tabelaofert.pl/sprzedaz/dzialki/zakliczyn"
+        "https://tabelaofert.pl/sprzedaz/dzialki/zakliczyn",
+        "https://tabelaofert.pl/sprzedaz/dzialki/siemiechow"
       ],
       "detail_regex": "https?://(?:www\\.)?tabelaofert\\.pl/oferta/[^?#]+(?:,|%2C)\\d+",
       "prefer_http_discovery": true,

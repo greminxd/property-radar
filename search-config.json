@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "Bieśnik / Zakliczyn + 4 km",
+  "name": "Bieśnik / Zakliczyn + 4.5 km + Siemiechów",
   "locations": {
     "localities": [
       "Zakliczyn",
@@ -13,7 +13,8 @@
       "Faściszowa",
       "Stróże",
       "Roztoka",
-      "Olszowa"
+      "Olszowa",
+      "Siemiechów"
     ],
     "center": {
       "name": "Bieśnik / Zakliczyn",
@@ -21,10 +22,12 @@
       "lon": 20.808,
       "radius_km": 4.5
     },
+    "locality_radius_overrides": {
+      "Siemiechów": 10
+    },
     "excluded_areas": [
       "Milówka",
       "Złota",
-      "Siemiechów",
       "Jastrzębia",
       "Gromnik",
       "Wojnicz",

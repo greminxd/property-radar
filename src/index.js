@@ -273,6 +273,22 @@ const KNOWN_BAD_LISTING_URLS={
   'https://www.olx.pl/d/oferta/2-pokoje-41-29-m-balkon-6-16-m2-deweloperskie-blisko-wro-CID3-ID1caVYn.html':'not-plot-wroblowice-dolnoslaskie',
 };
 
+function effectiveSearchRadiusKm(r) {
+  const center=SEARCH.locations.center;
+  let maxRadius=Number(center.radius_km||0);
+  const overrides=SEARCH.locations.locality_radius_overrides||{};
+  const loc=foldPublicText(r?.area_locality||r?.location||'');
+  for (const [name, radius] of Object.entries(overrides)) {
+    const stem=foldPublicText(name);
+    if (!stem) continue;
+    const escaped=stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if (new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`).test(loc)) {
+      maxRadius=Math.max(maxRadius,Number(radius||0));
+    }
+  }
+  return maxRadius;
+}
+
 function rejectLegacyPublicListing(r) {
   const url=String(r?.canonical_url||'');
   if (KNOWN_BAD_LISTING_URLS[url]) return true;
@@ -291,10 +307,10 @@ function rejectLegacyPublicListing(r) {
   if(/\b(mieszkanie|kawalerka|apartament)\b/.test(title) && !/\b(dzialk\w*|grunt\w*|teren\w*|parcela)\b/.test(title)) return true;
   if(r?.source_status==='invalid-parser' || r?.source_status==='outside-search') return true;
   if(r?.lat!=null && r?.lon!=null && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lon))) {
-    const center=SEARCH.locations.center, rad=Math.PI/180;
+    const center=SEARCH.locations.center, rad=Math.PI/180, maxRadius=effectiveSearchRadiusKm(r);
     const lat=Number(r.lat)*rad, lon=Number(r.lon)*rad, cLat=center.lat*rad, cLon=center.lon*rad;
     const a=Math.sin((lat-cLat)/2)**2+Math.cos(lat)*Math.cos(cLat)*Math.sin((lon-cLon)/2)**2;
-    if(6371.0088*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a))))>center.radius_km) return true;
+    if(6371.0088*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a))))>maxRadius) return true;
   }
   // A foreign province in the stored location is a hard fail for this Małopolskie radar.
   if (/\b(dolnoslaskie|warminsko-mazurskie|mazowieckie|wielkopolskie|pomorskie|zachodniopomorskie|lubelskie|lubuskie|lodzkie|opolskie|podlaskie|podkarpackie|slaskie|swietokrzyskie|kujawsko-pomorskie)\b/.test(loc)) return true;
@@ -879,7 +895,7 @@ async function handleApi(req, env, url) {
   }
 
   if (url.pathname === '/api/search-context' && req.method === 'GET') {
-    return json({name:SEARCH.name,center:SEARCH.locations.center,localities:SEARCH.locations.localities});
+    return json({name:SEARCH.name,center:SEARCH.locations.center,localities:SEARCH.locations.localities,locality_radius_overrides:SEARCH.locations.locality_radius_overrides||{}});
   }
 
   const imageMatch = url.pathname.match(/^\/api\/listing\/(\d+)\/image$/);

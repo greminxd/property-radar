@@ -26,7 +26,7 @@ class SearchConfigTests(unittest.TestCase):
 
     def test_olx_discovery_is_fixed_target_only_and_html_first(self):
         olx = next(item for item in self.legacy['sources'] if item['name'] == 'OLX')
-        expected = {'Zakliczyn', 'Kończyska', 'Zdonia', 'Bieśnik', 'Słona', 'Wesołów', 'Lusławice', 'Faściszowa', 'Stróże', 'Roztoka', 'Olszowa'}
+        expected = {'Zakliczyn', 'Kończyska', 'Zdonia', 'Bieśnik', 'Słona', 'Wesołów', 'Lusławice', 'Faściszowa', 'Stróże', 'Roztoka', 'Olszowa', 'Siemiechów'}
         self.assertEqual(set(olx['api_queries']), expected)
         self.assertEqual(set(self.legacy['area']['discovery_localities']), expected)
         self.assertTrue(olx['html_first'])
@@ -38,8 +38,8 @@ class SearchConfigTests(unittest.TestCase):
 
     def test_target_and_absolute_exclusion_catalogues_stay_in_sync(self):
         """The seed profile, discovery config and registry have one exact scope."""
-        targets = {'Zakliczyn', 'Kończyska', 'Zdonia', 'Bieśnik', 'Słona', 'Wesołów', 'Lusławice', 'Faściszowa', 'Stróże', 'Roztoka', 'Olszowa'}
-        excluded = {'Milówka', 'Złota', 'Siemiechów', 'Jastrzębia', 'Gromnik', 'Wojnicz', 'Czchów', 'Domosławice'}
+        targets = {'Zakliczyn', 'Kończyska', 'Zdonia', 'Bieśnik', 'Słona', 'Wesołów', 'Lusławice', 'Faściszowa', 'Stróże', 'Roztoka', 'Olszowa', 'Siemiechów'}
+        excluded = {'Milówka', 'Złota', 'Jastrzębia', 'Gromnik', 'Wojnicz', 'Czchów', 'Domosławice'}
         root = Path(__file__).resolve().parents[1]
         seed = (root / 'search-config.json').read_text(encoding='utf-8')
         registry = json.loads((Path(__file__).resolve().parent / 'data' / 'localities_zakliczyn.json').read_text(encoding='utf-8'))

@@ -15,7 +15,7 @@ def geocode_query(record):
     # Preserve the administrative suffix, but use the explicit village in the title.
     if structured and parsed and record.get('location_confidence')=='title':
         parts=structured.split(',',1)
-        if fold(parts[0]) in {'zakliczyn','gmina zakliczyn'} and fold(parsed)!='zakliczyn':
+        if fold(parts[0]) in {'zakliczyn','gmina zakliczyn','gromnik','gmina gromnik'} and fold(parsed) not in {'zakliczyn','gromnik'}:
             location=parsed+(', '+parts[1].strip() if len(parts)>1 else '')
     if not location:
         return ''
@@ -25,10 +25,12 @@ def geocode_query(record):
         matches = set(re.findall(pattern, evidence))
         if len(matches) == 1:
             location += ', ' + prefix + next(iter(matches))
-    if 'tarnowsk' in url_slug and 'zakliczyn' in url_slug and 'powiat' not in fold(location):
+    if 'tarnowsk' in url_slug and ('zakliczyn' in url_slug or 'siemiechow' in url_slug) and 'powiat' not in fold(location):
         location += ', powiat tarnowski'
     if 'zakliczyn' in url_slug and 'gmina' not in fold(location) and 'zakliczyn' not in fold(location):
         location += ', gmina zakliczyn'
+    if 'siemiechow' in url_slug and 'gromnik' in url_slug and 'gmina' not in fold(location):
+        location += ', gmina gromnik'
     return location
 
 

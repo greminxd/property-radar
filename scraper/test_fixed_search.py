@@ -52,3 +52,20 @@ class FixedSearchTests(unittest.TestCase):
         self.assertIn('gmina zakliczyn', q1.lower())
         q2 = geocode_query({'location':'Bieśnik','canonical_url':'https://gratka.pl/nieruchomosci/dzialka-tarnowski-zakliczyn/ob/47235995','title':'Działka','description':''})
         self.assertIn('powiat tarnowski', q2.lower())
+        q3 = geocode_query({'location':'Siemiechów','canonical_url':'https://www.oferty.net/dzialka-na-sprzedaz-gromnik-siemiechow-12300m2-150000-pln-ba,1543488069','title':'Działka Siemiechów','description':''})
+        self.assertIn('gmina gromnik', q3.lower())
+
+    def test_siemiechow_accepted_while_gromnik_and_outside_villages_rejected(self):
+        from app.area import area_accepts
+        from app.search_config import read_search_config, record_matches_search
+        cfg = main.load_fixed_search()
+        search = read_search_config({s['name'] for s in cfg['sources']})
+        siemiechow = {'source':'Otodom','category':'plot','title':'Działka 1,23 ha UM-R Siemiechów','location':'Siemiechów','_structured_location':'Gromnik','description':'SIEMIECHÓW | GMINA GROMNIK | POWIAT TARNOWSKI','lat':49.8536,'lon':20.9060}
+        self.assertTrue(area_accepts(siemiechow, cfg['area'], 7.2)[0])
+        self.assertTrue(record_matches_search(siemiechow, search))
+        gromnik = {'source':'OLX','category':'plot','title':'Działka Gromnik blisko Siemiechowa','location':'Gromnik','_structured_location':'Gromnik','description':'gmina Gromnik','lat':49.832,'lon':20.968}
+        self.assertFalse(area_accepts(gromnik, cfg['area'], 7.2)[0])
+        self.assertFalse(record_matches_search(gromnik, search))
+        nowa_wies = {'source':'Domiporta','category':'plot','title':'Działka Nowa Wieś','location':'Nowa Wieś','description':'','lat':49.81,'lon':20.69}
+        self.assertFalse(area_accepts(nowa_wies, cfg['area'], 9.1)[0])
+        self.assertFalse(record_matches_search(nowa_wies, search))

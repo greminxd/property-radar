@@ -162,7 +162,54 @@ def locality_record(name: str | None) -> dict | None:
     return None
 
 
-def _admin_guard(location: str | None,title: str | None,description: str | None) -> str | None:
+def _has_siemiechow_context(location: str | None, title: str | None, structured_location: str | None = None, description: str | None = None) -> bool:
+    """Return True when the advert clearly locates the plot in Siemiechów."""
+    loc_f = fold(location)
+    struct_f = fold(structured_location)
+    if any(_contains_alias(part, alias) for part in (loc_f, struct_f) if part for alias in locality_aliases('Siemiechów')):
+        return True
+    generic = {'', 'gromnik', 'gmina gromnik', 'gm. gromnik', 'powiat tarnowski', 'tarnowski', 'malopolskie'}
+    if loc_f in generic or not loc_f:
+        title_f = fold(title)
+        cleaned = re.sub(r'\b(?:od|do|blisko|obok|kolo|okolice|k\.?)\s+siemiech\w*', ' ', title_f)
+        if any(_contains_alias(cleaned, alias) for alias in locality_aliases('Siemiechów')):
+            return True
+    return False
+
+
+def effective_radius_km(record: dict, base_radius_km: float | int | None, overrides: dict | None = None) -> float:
+    """Return base radius or a configured per-locality override such as Siemiechów."""
+    base = float(base_radius_km or 0)
+    if not isinstance(overrides, dict) or not overrides:
+        return base
+    loc_text = fold(' '.join(str(record.get(k) or '') for k in ('area_locality', 'location', '_structured_location')))
+    if not loc_text:
+        loc_text = fold(record.get('title'))
+    best = base
+    for name, radius in overrides.items():
+        try:
+            r_val = float(radius)
+        except (TypeError, ValueError):
+            continue
+        if any(_contains_alias(loc_text, alias) for alias in locality_aliases(str(name))):
+            best = max(best, r_val)
+    return best
+
+
+def clean_gmina_gromnik_evidence(location: str | None, title: str | None, structured_location: str | None = None, allowed_names: list[str] | None = None) -> str:
+    """Return location evidence without false 'Gromnik' hits from Siemiechów's gmina."""
+    siemiechow_allowed = any(fold(x) == 'siemiechow' for x in (allowed_names or []))
+    is_siemiechow = siemiechow_allowed and _has_siemiechow_context(location, title, structured_location)
+    struct = '' if (is_siemiechow and fold(structured_location) in {'gromnik', 'gmina gromnik', 'gm. gromnik'}) else (structured_location or '')
+    evidence = ' '.join([location or '', struct, title or ''])
+    if is_siemiechow:
+        evidence = re.sub(r'(?:gmina|gm\.?)\s+gromnik\b', ' ', evidence, flags=re.I)
+        if fold(location) == 'siemiechow':
+            evidence = re.sub(r'\bgromnik\b', ' ', evidence, flags=re.I)
+    return evidence
+
+
+def _admin_guard(location: str | None,title: str | None,description: str | None, allowed_gminas: set[str] | None = None) -> str | None:
     """Return a hard-reject reason when explicit administrative evidence is foreign."""
     strong_text=' '.join([location or '', title or '', (description or '')[:1200]])
     ft=fold(strong_text)
@@ -177,9 +224,10 @@ def _admin_guard(location: str | None,title: str | None,description: str | None)
     municipality_hits=re.findall(r'(?:gmina|gm\.)\s+([a-ząćęłńóśźż -]{3,28}?)(?=\s*(?:[,;|•\n]|$|powiat\b))', ft, re.I)
     if not municipality_hits:
         municipality_hits=re.findall(r'(?:gmina|gm\.)\s+([a-ząćęłńóśźż-]{3,22})', ft, re.I)
+    allowed = allowed_gminas or {'zakliczyn'}
     for municipality in municipality_hits:
         g=fold(municipality).strip(' ,.-')
-        if g and not g.startswith('zakliczyn'):
+        if g and not any(g.startswith(prefix) for prefix in allowed):
             return 'explicit-outside-gmina'
     return None
 
@@ -295,12 +343,17 @@ def area_accepts(record: dict, area_cfg: dict, distance_km: float | None) -> tup
     # foreign administration into a local listing, and it cannot override the
     # profile's absolute exclusions. Keep these guards before every mode so a
     # same-named village is stopped before coordinate/geocoding fallback.
-    admin_reject=_admin_guard(location,title,description)
+    allowed,_,_=_configured_area(area_cfg)
+    siemiechow_active = any(fold(x) == 'siemiechow' for x in allowed) and 'siemiechow' not in {fold(x) for x in (area_cfg or {}).get('known_outside_localities') or []}
+    allowed_gminas = {'zakliczyn', 'gromnik'} if (siemiechow_active and _has_siemiechow_context(location, title, record.get('_structured_location'), description)) else {'zakliczyn'}
+    admin_reject=_admin_guard(location,title,description,allowed_gminas=allowed_gminas)
     if admin_reject:
         return False,None,admin_reject
     absolute_exclusions=list(dict.fromkeys(registry_outside_names()+list((area_cfg or {}).get('known_outside_localities') or [])))
+    if siemiechow_active:
+        absolute_exclusions=[x for x in absolute_exclusions if fold(x)!='siemiechow']
     # References such as "10 km od Gromnika" are not the location of the plot.
-    location_evidence=' '.join([location or '',record.get('_structured_location') or '',title or ''])
+    location_evidence=clean_gmina_gromnik_evidence(location,title,record.get('_structured_location'),allowed if siemiechow_active else [])
     if not location and not record.get('_structured_location'):
         location_evidence+=' '+(description or '')[:300]
     excluded=_find_names(location_evidence,absolute_exclusions)
@@ -329,12 +382,12 @@ def area_accepts(record: dict, area_cfg: dict, distance_km: float | None) -> tup
         )
         if same_name_reject:
             return False,None,same_name_reject
-        max_d=float(area_cfg.get('fallback_radius_km', 0) or 0)
+        max_d=effective_radius_km(record, area_cfg.get('fallback_radius_km', 0) or 0, area_cfg.get('locality_radius_overrides'))
         if distance_km is None:
             return (not bool(area_cfg.get('reject_unknown_location',True))),None,'radius-unresolved'
         if not math.isfinite(float(distance_km)) or float(distance_km)<0:
             return False,None,'radius-invalid'
-        if max_d <= 0:
+        if float(area_cfg.get('fallback_radius_km', 0) or 0) <= 0:
             return True,None,'radius-verified-no-limit'
         return distance_km <= max_d,None,('radius-verified' if distance_km <= max_d else 'outside-radius')
 

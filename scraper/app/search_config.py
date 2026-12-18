@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from .utils import asciifold
-from .area import locality_aliases
+from .area import clean_gmina_gromnik_evidence, effective_radius_km, locality_aliases
 from .olx_state import geographic_routes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,7 +64,19 @@ def validate_search(raw, known_sources=None):
         _error("locations.center", "współrzędne lub promień są poza zakresem")
     localities = _words(locations.get("localities") or [], "locations.localities")
     excluded = _words(locations.get("excluded_areas") or [], "locations.excluded_areas")
-    search["locations"] = {"localities": localities, "excluded_areas": excluded,
+    raw_overrides = locations.get("locality_radius_overrides") or {}
+    if not isinstance(raw_overrides, dict):
+        _error("locations.locality_radius_overrides", "musi być obiektem")
+    overrides = {}
+    for key, val in raw_overrides.items():
+        name = str(key or "").strip()
+        if not name:
+            _error("locations.locality_radius_overrides", "nazwa miejscowości nie może być pusta")
+        r_val = _number(val, f"locations.locality_radius_overrides.{name}", 0.1)
+        if r_val is None or r_val > 200:
+            _error(f"locations.locality_radius_overrides.{name}", "podaj poprawny promień (0.1–200)")
+        overrides[name] = r_val
+    search["locations"] = {"localities": localities, "excluded_areas": excluded, "locality_radius_overrides": overrides,
         "center": {"name": str(center.get("name") or name)[:100], "lat": lat, "lon": lon, "radius_km": radius}}
     filters = search.get("filters") or {}
     normalized = {key: _number(filters.get(key), f"filters.{key}") for key in ("min_price", "max_price", "min_area_m2", "max_area_m2", "max_price_m2")}
@@ -115,16 +127,20 @@ def record_matches_search(record, search):
     if any(word.lower() in text for word in filters["excluded_keywords"]): return False
     # A description may give driving directions to an excluded town. Only listing
     # location/title (including declensions) establish its actual locality.
-    location_text=asciifold(' '.join(str(record.get(key) or '') for key in ('location','title','_structured_location')))
+    location_text=asciifold(clean_gmina_gromnik_evidence(
+        record.get('location'), record.get('title'), record.get('_structured_location'), search["locations"]["localities"]
+    ))
     if any(re.search(r'(?<![a-z0-9])'+re.escape(alias)+r'(?![a-z0-9])',location_text)
            for area in search["locations"]["excluded_areas"] for alias in locality_aliases(area)):
         return False
     center = search["locations"]["center"]
+    overrides = search["locations"].get("locality_radius_overrides") or {}
+    max_radius = effective_radius_km(record, center["radius_km"], overrides)
     lat, lon = record.get("lat"), record.get("lon")
     if lat is not None and lon is not None:
         dlat=radians(float(lat)-center["lat"]);dlon=radians(float(lon)-center["lon"])
         a=sin(dlat/2)**2+cos(radians(center["lat"]))*cos(radians(float(lat)))*sin(dlon/2)**2
-        if 6371.0*2*asin(sqrt(a)) > center["radius_km"]: return False
+        if 6371.0*2*asin(sqrt(a)) > max_radius: return False
     elif not any(locality.lower() in text for locality in search["locations"]["localities"]):
         return False
     return True
@@ -142,6 +158,7 @@ def build_scan_config(legacy, search):
     cfg["center"]=copy.deepcopy(search["locations"]["center"])
     configured_outside=list(cfg.get("area",{}).get("known_outside_localities") or [])
     cfg.setdefault("area",{}).update({"mode":"radius_verified","fallback_radius_km":cfg["center"]["radius_km"],
+        "locality_radius_overrides":dict(search["locations"].get("locality_radius_overrides") or {}),
         "primary_localities":localities,"nearby_localities":localities,"discovery_localities":localities,
         "known_gmina_localities":list(dict.fromkeys((cfg.get("area",{}).get("known_gmina_localities") or [])+localities)),
         "known_outside_localities":list(dict.fromkeys(configured_outside+excluded)),"reject_unknown_location":True})

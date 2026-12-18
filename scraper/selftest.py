@@ -24,9 +24,10 @@ ok,loc,why=area_accepts({'source':'OLX','title':'Działka budowlana Zakliczyn','
 
 
 # v1.5.2 production scope: broad discovery + strict 10 km distance verification.
-radius_cfg={'mode':'radius_verified','fallback_radius_km':10,'reject_unknown_location':True}
+radius_cfg={'mode':'radius_verified','fallback_radius_km':4.5,'locality_radius_overrides':{'Siemiechów':10},'primary_localities':['Zdonia','Zakliczyn','Słona','Siemiechów'],'nearby_localities':['Bieśnik'],'reject_unknown_location':True}
 ok,_,why=area_accepts({'source':'TEST','title':'Działka Borowa','location':'Borowa','description':'gmina Zakliczyn'},radius_cfg,3.14);assert ok and why=='radius-verified',(ok,why)
-ok,_,why=area_accepts({'source':'TEST','title':'Działka','location':'Siemiechów','description':'gmina Gromnik'},radius_cfg,7.53);assert not ok and why=='explicit-outside-gmina',(ok,why)
+ok,_,why=area_accepts({'source':'TEST','title':'Działka Chojnik','location':'Chojnik','description':'gmina Gromnik'},radius_cfg,7.53);assert not ok and why=='explicit-outside-gmina',(ok,why)
+ok,_,why=area_accepts({'source':'TEST','title':'Działka Siemiechów','location':'Siemiechów','description':'gmina Gromnik'},radius_cfg,7.53);assert ok and why=='radius-verified',(ok,why)
 ok,_,why=area_accepts({'source':'TEST','title':'Działka','location':'Gromnik','description':''},radius_cfg,12.1);assert not ok and why=='absolute-excluded-locality',(ok,why)
 ok,_,why=area_accepts({'source':'TEST','title':'Działka','location':'','description':''},radius_cfg,None);assert not ok and why=='radius-unresolved',(ok,why)
 ok,_,why=area_accepts({'source':'TEST','title':'Działka Zakliczyn','location':'Zakliczyn','description':'Zakliczyn koło Myślenic, gmina Siepraw'},radius_cfg,2.0);assert not ok and why in {'explicit-outside-gmina','explicit-outside-same-name-zakliczyn-myslenice'},why

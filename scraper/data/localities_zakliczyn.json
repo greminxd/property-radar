@@ -29,6 +29,7 @@
     {"name":"Podlesie","target_scope":"gmina-only","aliases":[]},
     {"name":"Roztoka","target_scope":"nearby","aliases":["Roztoce"]},
     {"name":"Ruda Kameralna","target_scope":"gmina-only","aliases":["Rudzie Kameralnej"]},
+    {"name":"Siemiechów","target_scope":"nearby","gmina":"Gromnik","aliases":["Siemiechow","Siemiechowie","Siemiechowa"]},
     {"name":"Słona","target_scope":"primary","aliases":["Slona","Słonej","Slonej"]},
     {"name":"Stróże","target_scope":"nearby","aliases":["Stroze","Stróżach","Strozach"]},
     {"name":"Wesołów","target_scope":"nearby","aliases":["Wesolow","Wesołowie","Wesolowie"]},
@@ -41,7 +42,6 @@
   "outside_guards": [
     {"name":"Milówka","aliases":["Milowka","Milówce","Milowce","Milówki","Milowki"]},
     {"name":"Złota","aliases":["Zlota","Złotej","Zlotej"]},
-    {"name":"Siemiechów","aliases":["Siemiechow"]},
     {"name":"Jastrzębia","aliases":["Jastrzebia"]},
     {"name":"Gromnik","aliases":[]},
     {"name":"Wojnicz","aliases":[]},

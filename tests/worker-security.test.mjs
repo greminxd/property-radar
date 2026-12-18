@@ -178,6 +178,7 @@ test('fixed search context is served without database or profile records', async
   assert.equal(res.status,200);
   const body = await res.json();
   assert.deepEqual(body.center,{name:'Bieśnik / Zakliczyn',lat:49.84,lon:20.808,radius_km:4.5});
+  assert.deepEqual(body.locality_radius_overrides,{Siemiechów:10});
   assert.equal(body.profiles,undefined);
   const obsolete = new URL(appOrigin+'/api/config/profiles/default');
   const removed = await handleApi(new Request(obsolete,{method:'DELETE',headers:{cookie,origin:appOrigin}}),env,obsolete);
@@ -188,4 +189,8 @@ test('known out-of-scope coordinates cannot remain in the fixed area feed', () =
   const local={category:'plot', title:'Na sprzedaż działka', description:'Działka', location:'Bieśnik',lat:49.82625,lon:20.8099};
   assert.equal(rejectLegacyPublicListing(local),false);
   assert.equal(rejectLegacyPublicListing({...local,lat:50.1,lon:20.8099}),true);
+  const siemiechow={category:'plot', title:'Działka Siemiechów', description:'Działka', location:'Siemiechów', area_locality:'Siemiechów', lat:49.8536, lon:20.9060};
+  assert.equal(rejectLegacyPublicListing(siemiechow),false);
+  const otherOutside={...siemiechow, location:'Nowa Wieś', area_locality:'Nowa Wieś', title:'Działka Nowa Wieś'};
+  assert.equal(rejectLegacyPublicListing(otherOutside),true);
 });
