@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -7,7 +7,7 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="robots" content="noindex,nofollow,noarchive" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#0e0e0f" />
     <meta name="color-scheme" content="light dark" />
     <title>Działki · Property Radar</title>
     <link
@@ -17,12 +17,65 @@
     <link rel="stylesheet" href="/styles.css?v=2202" />
     <link rel="stylesheet" href="/workspace.css?v=2202" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      html[data-theme=dark] {
+        --paper:#0e0e0f;--surface:#19191b;--surface-alt:#232326;--ink:#f7f5ed;
+        --muted:#b7b7b2;--quiet:#a3a3aa;--line:#323235;--accent:#e1fb65;
+        --accent-ink:#19200e;--good:#80efb5;--bad:#ff99ac;--warn:#ffa860
+      }
+      :root {font-family:"Inter Variable","Segoe UI",system-ui,sans-serif}
+      .topbar {background:var(--paper)}
+      .app-mark.small,.btn.primary,.source-extra,.filter-btn b {background:var(--accent);color:var(--accent-ink)}
+      .app-mark.small {border-radius:11px;letter-spacing:-.06em;font-size:19px}
+      .market-panel-heading {display:flex;align-items:center;justify-content:space-between;max-width:none;position:relative;overflow:hidden;border-bottom:1px solid var(--line);margin:0 0 16px}
+      .radar-copy {padding:12px 0 22px;z-index:1}
+      .market-panel-heading .overline{font:700 11px ui-monospace,monospace;letter-spacing:.13em}
+      .market-panel-heading h2{font-size:clamp(34px,4vw,50px);font-weight:780;line-height:1.09;letter-spacing:-.055em;margin:6px 0 9px}
+      .market-panel-heading h2 span,.brand-dot{color:var(--accent)}
+      .market-panel-heading p{font-size:14px;line-height:1.5}
+      .hills{align-self:flex-end;width:min(42%,480px);height:auto}
+      .market-overview{gap:14px}
+      .market-status{order:2}
+      .summary-grid{gap:10px}
+      .summary-grid .metric{padding:14px;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+      .metric small,.metric span{font-size:11px;color:var(--muted)}
+      .metric b{font-size:clamp(17px,1.56vw,24px);letter-spacing:-.04em;margin:6px 0 2px;line-height:1.2}
+      .metric:before{content:"";position:absolute;right:13px;top:15px;height:7px;width:7px;border-radius:50%;background:var(--spot,var(--accent))}
+      .metric:nth-child(2){--spot:#80efb5}.metric:nth-child(3){--spot:#c6b1f8}.metric:nth-child(4){--spot:#ffa860}.metric:nth-child(5){--spot:#86c5fc}.metric:nth-child(6){--spot:#ff99ac}
+      #statActive,.card .card-external,.primary-nav a:hover{color:var(--accent)}
+      .scan-section,.card,.browser .searchbox,.catalog-controls #sort{border-radius:12px}
+      .card{transition:transform .18s,border-color .18s}
+      .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+      .card-body .detail-btn,.segmented button.active,.view-switch button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+      .catalog-controls{flex-wrap:wrap}
+      .catalog-controls .result-count{display:flex;align-items:baseline;color:var(--muted);font-size:12px}
+      .catalog-controls .result-count b{color:var(--accent);font-size:16px}
+      .catalog-controls .segmented button,.catalog-controls #sort,.catalog-controls .filter-btn,.scan-section>summary{font-size:13px}
+      .last-scan{font-size:12px}
+      @media(max-width:820px){
+        .hills{position:absolute;right:0;bottom:0;width:36%}
+        .market-panel-heading p{font-size:12px;max-width:60%}
+        .summary-grid .metric{padding:11px}
+        .metric small{font-size:10px}
+        .metric:before{display:none}
+        .catalog-controls .result-count{order:6}
+      }
+      @media(max-width:520px){
+        .radar-copy{padding:6px 0 14px}
+        .hills{width:44%;right:-5%}
+        .market-panel-heading p{max-width:63%}
+        .summary-grid{gap:7px}
+        .metric b{font-size:18px}
+        .catalog-controls .segmented button{font-size:11px;padding-inline:7px}
+      }
+      @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+    </style>
   </head>
   <body>
     <div id="login" class="login-shell hidden">
       <form id="loginForm" class="login-card panel">
         <div class="app-mark">PR</div>
-        <span class="overline">PROPERTY RADAR</span>
+        <span class="overline">HOOLZ RADAR</span>
         <h1 id="loginScopeTitle">Oferty w Twoim obszarze</h1>
         <p id="loginScopeText">Zaloguj się, aby zobaczyć działki na sprzedaż w okolicy Bieśnika.</p>
         <input
@@ -41,10 +94,10 @@
       <header class="topbar">
         <div class="topbar-inner">
           <div class="wordmark">
-            <div class="app-mark small">PR</div>
+            <div class="app-mark small">h.</div>
             <div>
               <strong>Działki<span class="brand-dot">.</span></strong
-              ><span>PROPERTY RADAR</span>
+              ><span>HOOLZ RADAR</span>
             </div>
           </div>
           <nav class="primary-nav" aria-label="Główna nawigacja">
@@ -77,9 +130,27 @@
       <main class="page">
         <section id="market" class="monitoring-panel" aria-labelledby="marketHeading">
           <div class="market-panel-heading">
-            <span class="overline">ANALIZA</span>
-            <h2 id="marketHeading">Rynek i skanowanie</h2>
-            <p>Aktualny obraz rynku oraz szczegóły pracy źródeł.</p>
+            <div class="radar-copy">
+              <span class="overline">BIEŚNIK &nbsp; / &nbsp; ZAKLICZYN</span>
+              <h2 id="marketHeading">Radar działek<span>.</span></h2>
+              <p>Do 4,5 km od centrum wyszukiwania · Siemiechów do 10 km</p>
+            </div>
+            <svg class="hills" viewBox="0 0 450 130" aria-hidden="true">
+              <defs>
+                <pattern id="field" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V7" stroke="#131714" stroke-width="2"/></pattern>
+                <path id="pine" d="M0 0l-9 18h4l-8 12H-2v5h4v-5h11L5 18h4Z"/>
+              </defs>
+              <circle fill="#ff9764" cx="317" cy="51" r="37"/>
+              <path fill="#425347" d="M8 120Q85 31 155 64T260 56T364 62T450 44V130H0Z"/>
+              <path fill="#8bcfa0" d="M55 130Q180 17 314 92L450 69V130Z"/>
+              <path fill="#202c26" d="M0 130Q63 69 162 95T309 93L450 55V130Z"/>
+              <path fill="#e1fb65" d="M99 130Q245 82 450 73L450 130Z"/>
+              <path fill="url(#field)" d="M144 130Q265 98 450 85V130Z"/>
+              <path fill="#151916" d="M244 130Q327 89 450 107V130Z"/>
+              <g fill="#101712"><use href="#pine" x="85" y="58"/><use href="#pine" x="103" y="66"/><use href="#pine" x="408" y="31"/><use href="#pine" x="427" y="40"/></g>
+              <path fill="#f7f5ed" d="M202 79V63l14-13 15 13v16Z"/><path fill="#14221a" d="M197 63l19-18 20 18h-7l-13-11-12 11Zm16 16V67h7v12Z"/>
+              <path d="M244 36q5 0 8 5 3-5 8-5m-38-11q5 0 8 5 3-5 8-5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
           </div>
           <div class="market-overview">
             <div class="market-status">
@@ -144,7 +215,7 @@
             </div>
             <section class="summary-grid" aria-label="Szybki obraz rynku">
           <div class="metric panel">
-            <small>Aktywne</small><b id="statActive">0</b><span>działek</span>
+            <small>Aktywne</small><b id="statActive">0</b><span>ogłoszeń w bazie</span>
           </div>
           <div class="metric panel">
             <small>Mediana</small><b id="marketMedian">—</b
@@ -450,6 +521,6 @@
       </div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </div>
-    <script type="module" src="/app.js?v=2202"></script>
+    <script type="module" src="/app.js?v=2301"></script>
   </body>
 </html>
