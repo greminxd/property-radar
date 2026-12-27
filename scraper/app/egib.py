@@ -1,18 +1,13 @@
 from __future__ import annotations
 
 import re
+import time
 from datetime import datetime, timezone, timedelta
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
 import requests
 from pyproj import Transformer
-from requests.adapters import HTTPAdapter
-
-try:
-    from urllib3.util.retry import Retry
-except Exception:
-    Retry = None
 
 EGIB_URL = 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/EGIB/WFS/UslugaZbiorcza'
 
@@ -84,9 +79,10 @@ class EGIBResolver:
             'Accept': 'application/xml,text/xml,*/*',
             'Connection': 'close',
         })
-        if Retry:
-            retry = Retry(total=2, backoff_factor=.8, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=['GET'])
-            self.s.mount('https://', HTTPAdapter(max_retries=retry, pool_connections=3, pool_maxsize=3))
+        self.failures = 0
+        self.spent = 0.0
+        self.skipped = 0
+        self.unavailable = False
 
     @staticmethod
     def _filter(parcel_number: str):
@@ -104,6 +100,7 @@ class EGIBResolver:
         )
 
     def lookup(self, locality: str, parcel_number: str):
+        self.unavailable = False
         locality = str(locality or '').strip()
         parcel = _norm_parcel(parcel_number)
         if not locality or not parcel:
@@ -132,17 +129,32 @@ class EGIBResolver:
                 except Exception:
                     pass
 
+        # Cached official coordinates remain usable during a WFS outage.
+        if self.failures >= 2 or self.spent >= 60:
+            self.skipped += 1
+            self.unavailable = True
+            if self.skipped == 1:
+                print('[EGIB] using cached parcels only for this scan', flush=True)
+            return None
+        started = time.monotonic()
         params = {
             'service': 'WFS', 'version': '2.0.0', 'request': 'GetFeature', 'typenames': 'ms:dzialki',
             'count': 100, 'filter': self._filter(parcel),
         }
         try:
-            r = self.s.get(EGIB_URL, params=params, timeout=50)
+            r = self.s.get(EGIB_URL, params=params, timeout=(3, 8))
             r.raise_for_status()
             root = ET.fromstring(r.content)
+            if _local(root.tag) not in {'FeatureCollection', 'collection'}:
+                raise ValueError('unexpected WFS response')
+            self.failures = 0
         except Exception as e:
-            # Do not negative-cache transport errors: a later scan should retry.
+            self.failures += 1
+            self.unavailable = True
+            print(f'[EGIB] {type(e).__name__} after {time.monotonic()-started:.1f}s', flush=True)
             return None
+        finally:
+            self.spent += time.monotonic() - started
 
         candidates = []
         for mem in [x for x in root.iter() if _local(x.tag) == 'member']:
