@@ -1,15 +1,14 @@
 const select = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const defaults = {metrics:true, scan:true, scanOpen:false, dark:false, layout:'grid'};
+const defaults = {metrics:true, scan:true, scanOpen:false, dark:true, layout:'grid'};
 const sections = {metrics:'.summary-grid', scan:'#scanSection'};
 const escape = value => String(value ?? '').replace(/[&<>"']/g, token => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[token]));
 const read = (key, fallback) => {try {return JSON.parse(localStorage.getItem(key)) ?? fallback;} catch {return fallback;}};
 const write = (key, value) => {try {localStorage.setItem(key, JSON.stringify(value));return true;} catch {return false;}};
-// A visual redesign gets an intentional clean start. In particular, do not
-// carry the former dark dashboard preference into the light default theme.
+// Respect an explicitly saved light theme.
 const layoutStorageKey = 'radar:layout:v3';
 const storedPreferences = read(layoutStorageKey, {});
-const preferences = {...defaults, ...storedPreferences, dark: storedPreferences.dark === true};
+const preferences = {...defaults, ...storedPreferences, dark: storedPreferences.dark !== false};
 let accountKey = 'radar:personal:anonymous', personal = {}, collection = 'all', selection = new Set(), records = [], refresh = () => {}, notify = () => {};
 let distanceCaption='Od centrum profilu';
 const keyOf = record => record.canonical_url;
@@ -38,8 +37,8 @@ export function locationEvidence(record) {
 
 function applyPreferences() {
   document.documentElement.dataset.theme = preferences.dark ? 'dark' : 'light';
-  select('meta[name="theme-color"]').content = preferences.dark ? '#111827' : '#f6f7f9';
-  try {window.Telegram?.WebApp?.setHeaderColor?.(preferences.dark ? '#111827' : '#f6f7f9');window.Telegram?.WebApp?.setBackgroundColor?.(preferences.dark ? '#111827' : '#f6f7f9');} catch {}
+  select('meta[name="theme-color"]').content = preferences.dark ? '#0e0e0f' : '#f6f7f9';
+  try {window.Telegram?.WebApp?.setHeaderColor?.(preferences.dark ? '#0e0e0f' : '#f6f7f9');window.Telegram?.WebApp?.setBackgroundColor?.(preferences.dark ? '#0e0e0f' : '#f6f7f9');} catch {}
   Object.entries(sections).forEach(([name, selector]) => {const node=select(selector);if(node)node.classList.toggle('hidden', !preferences[name]);});
   const lastScan=select('#lastScan');if(lastScan)lastScan.classList.toggle('hidden', !preferences.metrics);
   const scanSection=select('#scanSection');if(scanSection)scanSection.open = preferences.scanOpen;
