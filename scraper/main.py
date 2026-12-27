@@ -222,9 +222,15 @@ async def run():
         await live_state_write(values,'LIVE progress')
 
     def normalize_batch(records):
+        deadline=time.monotonic()+120
+        incomplete=False
         batch_ok=[]; batch_rejected=[]
         blocked=blocked_urls
-        for rec0 in records:
+        for index,rec0 in enumerate(records):
+            if time.monotonic() >= deadline:
+                print(f'[SCAN] normalization budget reached at {index}/{len(records)}',flush=True)
+                incomplete=True
+                break
             r=dict(rec0)
             if r.get('canonical_url') in blocked:
                 batch_rejected.append({'url':r.get('canonical_url'),'title':r.get('title'),'reason':'blacklisted'}); continue
@@ -284,6 +290,8 @@ async def run():
                     coord_source='listing-geo'
                 if coords is None and (r.get('location') or '').strip():
                     coords=geocoder.geocode(geocode_query(r),structured_region)
+                    if not coords and geocoder.last_reason=='geocode-unavailable':
+                        incomplete=True
                     if coords: coord_source='location-geocode'
                 if coords:
                     r['lat'],r['lon']=coords
@@ -337,6 +345,8 @@ async def run():
             if r.get('parcel_number') and r.get('area_locality'):
                 try:
                     parcel=egib.lookup(r['area_locality'],r['parcel_number'])
+                    if getattr(egib,'unavailable',False):
+                        incomplete=True
                     if parcel and parcel.get('parcel_id'):
                         r['parcel_id']=parcel.get('parcel_id');r['parcel_id_confidence']=parcel.get('confidence') or 'egib-exact'
                         if parcel.get('lat') is not None and parcel.get('lon') is not None:
@@ -361,7 +371,7 @@ async def run():
                 batch_rejected.append({'url':r.get('canonical_url'),'title':r.get('title'),'reason':'no-search-match'}); continue
             batch_ok.append(r)
         # A source can occasionally expose the same canonical URL more than once.
-        return list({r['canonical_url']:r for r in batch_ok}.values()),batch_rejected
+        return list({r['canonical_url']:r for r in batch_ok}.values()),batch_rejected,incomplete
 
     db.set_state('scan_phase','uruchamianie Chromium')
     print('[BOOT] starting Playwright...', flush=True)
@@ -428,7 +438,18 @@ async def run():
 
                 # LIVE DATA: geocoding and D1 both use blocking requests. Run the whole
                 # normalization/write path in worker threads so other portals keep moving.
-                batch_ok,batch_rejected=await asyncio.to_thread(normalize_batch,recs)
+                label=source['name']
+                tick=time.monotonic()
+                print(f'[NORMALIZE] {label} {len(recs)} records',flush=True)
+                await publish_progress(f'{label} · weryfikacja lokalizacji ({len(recs)})')
+                batch_ok,batch_rejected,incomplete=await asyncio.to_thread(normalize_batch,recs)
+                diag['normalize_s']=round(time.monotonic()-tick,1)
+                if incomplete:
+                    diag.update(coverage_complete=False,location_incomplete=True)
+                    errs.append(f'{label}: niepełna weryfikacja lokalizacji, pominięto wygaszanie')
+                print(f"[D1] {label} normalized in {diag['normalize_s']}s; EGiB total {egib.spent:.1f}s, skipped {egib.skipped}; saving {len(batch_ok)}",flush=True)
+                tick=time.monotonic()
+                await publish_progress(f'{label} · zapis ofert ({len(batch_ok)})')
                 rejected.extend(batch_rejected)
                 persisted=batch_ok
                 if batch_ok:
@@ -445,7 +466,7 @@ async def run():
                         print(f'[D1] warning: {msg}; skan pozostałych źródeł trwa dalej',flush=True)
                 # Only a refreshed record with an explicit mismatch is archived.
                 # A missing/failed portal response never erases history or membership.
-                stale_urls=stale_search_match_urls(batch_ok,batch_rejected)
+                stale_urls=[] if incomplete else stale_search_match_urls(batch_ok,batch_rejected)
                 if stale_urls:
                     try:
                         await asyncio.to_thread(db.deactivate_urls,stale_urls,'outside-search')
@@ -459,7 +480,14 @@ async def run():
                 diag['accepted']=len(persisted)
                 diag['rejected']=len(batch_rejected)
                 diag['not_persisted']=len(batch_ok)-len(persisted)
+                diag['write_s']=round(time.monotonic()-tick,1)
                 diagnostics.append(diag)
+                print(f"[D1] {label} saved in {diag['write_s']}s",flush=True)
+                (LOGS/'checkpoint.json').write_text(json.dumps({
+                    'completed':[x.get('source') for x in diagnostics],
+                    'records':len(all_recs),'accepted':len(accepted),
+                    'egib_seconds':round(egib.spent,1),'egib_skipped':egib.skipped
+                }),encoding='utf-8')
 
                 async with state_lock:
                     item=progress_source(source['name'])
@@ -476,7 +504,7 @@ async def run():
                     progress['heartbeat_at']=datetime.now(timezone.utc).isoformat()
                     progress['elapsed_s']=max(0,int((datetime.now(timezone.utc)-datetime.fromisoformat(started)).total_seconds()))
                     snapshot=copy.deepcopy(progress)
-                    phase=f"portale {progress['done_sources']}/{progress['total_sources']} • {source['name']}"
+                    phase=f"portale {progress['done_sources']}/{progress['total_sources']} • ukończono: {source['name']}"
                 await live_state_write({'scan_progress':snapshot,'scan_phase':phase},f"LIVE done {source['name']}")
                 try: await asyncio.to_thread(tg.update_progress,snapshot)
                 except Exception as e: errs.append('Telegram live update: '+str(e))
@@ -561,7 +589,7 @@ async def run():
     try: db.set_state('location_validation',location_validation)
     except Exception as e: errs.append('location validation state: '+str(e))
 
-    finished=datetime.now(timezone.utc).isoformat(); status='ok' if healthy_count==len(diagnostics) and diagnostics else 'warning'
+    finished=datetime.now(timezone.utc).isoformat(); status='ok' if healthy_count==len(diagnostics) and diagnostics and not any(d.get('location_incomplete') for d in diagnostics) else 'warning'
     db.record_scan(started_at=started,finished_at=finished,downloaded_records=len(all_recs),accepted_records=len(accepted),active_after_scan=len(unique),new_count=fresh_new,price_change_count=meaningful_changes,rejected_count=len(rejected),deactivated_count=deactivated,healthy_sources=healthy_count,total_sources=len(diagnostics),diagnostics_json=json.dumps([{k:v for k,v in d.items() if k not in {'record_urls','discovered_urls','accepted_urls','rejected_records'}} for d in diagnostics],ensure_ascii=False),status=status)
     db.set_state('listing_parser_version',LISTING_PARSER_VERSION)
     progress['finished_at']=finished;progress['heartbeat_at']=finished;progress['status']='done';progress['done_sources']=progress['total_sources'];progress['running_sources']=[]
