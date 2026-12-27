@@ -1,4 +1,4 @@
-import {initializeWorkspace, matchesWorkspace, decorateWorkspace, decorateDetail, toggleSaved, handleWorkspaceAction, setWorkspaceDistanceCaption} from './workspace.js?v=2202';
+import {initializeWorkspace, matchesWorkspace, decorateWorkspace, decorateDetail, toggleSaved, handleWorkspaceAction, setWorkspaceDistanceCaption} from './workspace.js?v=2301';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tg=window.Telegram?.WebApp;
 try{tg?.ready?.();tg?.expand?.();tg?.setHeaderColor?.('#f6f7f9');tg?.setBackgroundColor?.('#f6f7f9');tg?.setBottomBarColor?.('#f6f7f9')}catch{}
@@ -43,17 +43,17 @@ function renderScan(){
   $('#scanCommand').classList.toggle('running',running);$('#scanCompactStatus').textContent=running?`W toku · ${done}/${total} źródeł`:name==='error'||name==='stale'?'Wymaga uwagi':scanStatus.last_scan?.status==='warning'?'Skan częściowy · sprawdź źródła':'Ostatni: '+dateTime(scanStatus.last_scan?.finished_at);
   const labels={running:'SKANUJE',queued:'W KOLEJCE',cancelling:'ZATRZYMYWANIE',error:'BŁĄD',stale:'ZAWIESZONY',cancelled:'ZATRZYMANY',idle:'GOTOWY'};
   const badge=$('#scanStateBadge');badge.textContent=labels[name]||'GOTOWY';badge.className=`state-badge ${running?'live':name==='error'||name==='stale'?'error':'ready'}`;
-  $('#scanHeadline').textContent=name==='running'?'Skan w toku':name==='queued'?'Skan w kolejce':name==='cancelling'?'Zatrzymywanie skanu':name==='error'?'Skan zakończony błędem':name==='stale'?'Skan prawdopodobnie zawieszony':'Skan gotowy';
+  $('#scanHeadline').textContent=name==='cancelled'?'Skan zatrzymany':name==='running'?'Skan w toku':name==='queued'?'Skan w kolejce':name==='cancelling'?'Zatrzymywanie skanu':name==='error'?'Skan zakończony błędem':name==='stale'?'Skan prawdopodobnie zawieszony':'Skan gotowy';
   const heartbeat=p.heartbeat_at?Math.max(0,Math.round((Date.now()-new Date(p.heartbeat_at).getTime())/1000)):null;
   const elapsed=Number(p.elapsed_s||0);
   const control=scanStatus.scan_control||{};
   let phase=scanActionError||scanStatus.system?.scan_phase?.value||(running?'Skanowanie…':'Oczekiwanie na następny skan.');
   if(!scanActionError&&running&&elapsed>0)phase+=` · ${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,'0')}`;
-  if(!scanActionError&&running&&heartbeat!=null)phase+=` · live ${heartbeat}s temu`;
+  if(!scanActionError&&running&&heartbeat!=null)phase+=` · sygnał ${heartbeat}s temu`;
   if(!scanActionError&&me?.role==='admin'&&!control.configured&&!running)phase='Sterowanie skanem: brak GITHUB_DISPATCH_TOKEN w Workerze.';
   $('#scanPhase').textContent=phase;
   $('#scanProgressBar').style.width=`${pc}%`;
-  $('#scanProgressText').textContent=total?`${done}/${total} · ${pc}%${heartbeat!=null&&running?` · LIVE`:''}`:(running?'LIVE · GitHub Actions':'—');
+  $('#scanProgressText').textContent=total?`${done}/${total} · ${pc}%${heartbeat!=null&&running?` · AKTYWNY`:''}`:(running?'LIVE · GitHub Actions':'—');
   $('#scanDownloaded').textContent=Number(p.downloaded_records||0).toLocaleString('pl-PL');
   $('#scanAccepted').textContent=Number(p.accepted_records||0).toLocaleString('pl-PL');
   $('#scanNext').textContent=scanStatus.next_scan||'—';
@@ -228,7 +228,11 @@ function renderCards(rows){if(!rows.length)return `<div class="empty"><b>Brak of
 function tableIconButton(action,id,label,name,extra=''){return `<button type="button" class="table-icon-btn ${extra}" data-workspace-action="${action}" data-listing-id="${id}" title="${label}" aria-label="${label}">${icon(name)}</button>`}
 function tableRow(r){const admin=me?.role==='admin'||me?.uid==='web',src=esc(r.source||'Źródło'),others=clusterOthers(r),extraTitle=others.length?` title="Również na: ${esc(others.map(o=>o.source).join(', '))}"`:'',img=listingImage(r,'table-photo'),distance=r.distance_km==null?'':`${(+r.distance_km).toFixed(1)} km`,place=[loc(r),distance].filter(Boolean).join(' · '),type=String(r.plot_type||'').trim(),showType=type&&!/^(—|nieustalon|do weryfikacji)/i.test(type);return `<tr class="${isArchived(r)?'archived-row':''}"><td class="table-offer"><div class="table-thumb">${img||'<span>Brak zdjęcia</span>'}</div><div class="table-offer-copy"><button type="button" class="table-title" data-detail="${r.id}">${esc(r.title||'Działka na sprzedaż')}</button><small>${esc(place||'Lokalizacja nieustalona')}</small></div></td><td class="table-price"><b>${fmtMoney(r.price)}</b><small>${fmtPpm(r.price_m2)}</small></td><td class="table-area"><b>${fmtArea(r.area_m2)}</b>${showType?`<small>${esc(type)}</small>`:''}</td><td class="table-source"><span class="table-source-pill"${extraTitle}>${src}${others.length?` +${others.length}`:''}</span>${r.published_at?`<small>${dateOnly(r.published_at)}</small>`:''}</td><td class="table-actions"><button type="button" class="table-icon-btn" data-detail="${r.id}" title="Szczegóły oferty" aria-label="Szczegóły oferty">${icon('info')}</button>${tableIconButton('save',r.id,'Zapisz ofertę','save')}<a class="table-icon-btn" href="${esc(r.canonical_url)}" target="_blank" rel="noopener" title="Otwórz ofertę" aria-label="Otwórz ofertę">${icon('external')}</a>${tableIconButton('hide',r.id,'Ukryj ofertę','hide')}<label class="table-icon-btn table-compare-btn" title="Porównaj ofertę" aria-label="Porównaj ofertę"><input data-workspace-action="compare" data-listing-id="${r.id}" type="checkbox">${icon('compare')}</label>${admin?`<button type="button" class="table-icon-btn table-reject-btn" data-reject="${r.id}" title="Oznacz jako błędną ofertę" aria-label="Oznacz jako błędną ofertę">${icon('reject')}</button>`:''}</td></tr>`}
 function renderTable(rows){if(!rows.length)return renderCards(rows);return `<div class="table-scroll" tabindex="0" role="region" aria-label="Tabela ofert"><table class="listing-table"><thead><tr><th scope="col">Oferta</th><th scope="col">Cena</th><th scope="col">Powierzchnia</th><th scope="col">Źródło / data</th><th scope="col">Akcje</th></tr></thead><tbody>${rows.map(tableRow).join('')}</tbody></table></div>`}
-function render(){syncInputs();const rows=sorted(listings.filter(record=>match(record)&&matchesWorkspace(record)));$('#resultCount').textContent=rows.length;$('#filterCount').textContent=activeFilterCount();const table=window.innerWidth>=840&&$('#cards').dataset.layout==='table';$('#cards').innerHTML=table?renderTable(rows):renderCards(rows);bindListingImages($('#cards'));decorateWorkspace(listings,rows)}
+function render(){syncInputs();const rows=sorted(listings.filter(record=>match(record)&&matchesWorkspace(record)));$('#resultCount').textContent=rows.length;
+  const caption=$('#resultCount').nextElementSibling;
+  const count=rows.reduce((n,r)=>n+Math.max(1,r.dup_offers?.length||0),0);
+  if(caption)caption.textContent=loadedDedupe?'grup z '+count+' ogł.':'ogł.';
+  $('#filterCount').textContent=activeFilterCount();const table=window.innerWidth>=840&&$('#cards').dataset.layout==='table';$('#cards').innerHTML=table?renderTable(rows):renderCards(rows);bindListingImages($('#cards'));decorateWorkspace(listings,rows)}
 $('#cards').addEventListener('click',event=>{if(handleWorkspaceAction(event.target))return;const control=event.target.closest('[data-detail],[data-reject],[data-save]');if(control){if(control.dataset.detail)return showDetail(+control.dataset.detail);if(control.dataset.reject)return askReject(+control.dataset.reject);const record=listings.find(item=>+item.id===+control.dataset.save);if(record)toggleSaved(record);return}const cardTarget=event.target.closest('.card[data-card-detail]');if(cardTarget&&!event.target.closest('a,button,input,label'))showDetail(+cardTarget.dataset.cardDetail)});
 $('#cards').addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('.card[data-card-detail]')){event.preventDefault();showDetail(+event.target.dataset.cardDetail)}});
 $('#cards').addEventListener('change',event=>{handleWorkspaceAction(event.target)});
